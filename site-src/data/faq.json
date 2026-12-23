@@ -1,0 +1,11 @@
+[
+  {"highlight": true, "question": "What does RWEP stand for?", "answer": "RWEP stands for Read-Wire-Execute-Print. Those are the four stages every message goes through: read the words, wire them into a graph of steps, execute the steps, and print the result as a sentence."},
+  {"highlight": true, "question": "Is RWEP a large language model?", "answer": "It does a similar job, taking plain language in and giving plain language back, but it is built differently. A large language model stores what it learned as billions of numeric weights. RWEP keeps its knowledge and reasoning as code and readable data, and covers a narrower range of topics."},
+  {"highlight": true, "question": "Does RWEP need a GPU?", "answer": "No. RWEP runs on an ordinary CPU. There are no weights to load and no large matrix calculations to do for each word."},
+  {"question": "How fast is RWEP?", "answer": "In December 2026 we timed 16 kinds of message on an Apple M1 Pro laptop, using only the CPU. Median replies took between 7 and 92 milliseconds, and the middle of that range was about 11 milliseconds. Times on other machines will differ."},
+  {"question": "Can RWEP give wrong answers?", "answer": "Yes. The steps it runs are calculated exactly, but it can misread a question and wire the wrong steps. Because the steps are visible, you can check what it understood. The abstract model also says so when a fact it needs is missing, and the full engine aims to do the same."},
+  {"highlight": true, "question": "What is RWEP not good at?", "answer": "Open-ended writing, broad general knowledge and topics it has not been taught. A neural large language model is the better choice for those."},
+  {"question": "Can RWEP and a large language model work together?", "answer": "Yes, in principle. RWEP could answer the questions that have an exact answer, such as prices, plans, rules and comparisons, and pass open-ended requests to a neural model."},
+  {"question": "Is the full RWEP engine open source?", "answer": "The abstract model is open source, and you can run it yourself. The full engine is not published here."},
+  {"question": "What licence does the abstract code use?", "answer": "The abstract model is licensed under GPL-2.0-or-later. You can use, study, change and share it. If you distribute a version, it must stay under the same licence and include its source."}
+]

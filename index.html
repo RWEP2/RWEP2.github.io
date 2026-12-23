@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWEP: A Language Model Written as Code, Not Weights</title>
+<meta name="description" content="RWEP (Read-Wire-Execute-Print) turns a question into a small program, runs it exactly and prints the reply. Fast answers on a CPU, with steps you can read.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rwep2.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RWEP">
+<meta property="og:title" content="RWEP: A Language Model Written as Code, Not Weights">
+<meta property="og:description" content="RWEP (Read-Wire-Execute-Print) turns a question into a small program, runs it exactly and prints the reply. Fast answers on a CPU, with steps you can read.">
+<meta property="og:url" content="https://rwep2.github.io/">
+<meta property="og:image" content="https://rwep2.github.io/site/media/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RWEP: a language model written as code, not weights. Read, Wire, Execute, Print.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#f4f7fd">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=ac92053f">
+<script src="/site/site.js?v=897490fb" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://rwep2.github.io/#page", "url": "https://rwep2.github.io/", "name": "RWEP: A Language Model Written as Code, Not Weights", "description": "RWEP (Read-Wire-Execute-Print) turns a question into a small program, runs it exactly and prints the reply. Fast answers on a CPU, with steps you can read.", "inLanguage": "en", "dateModified": "2026-12", "isPartOf": {"@id": "https://rwep2.github.io/#website"}}, {"@type": "WebSite", "@id": "https://rwep2.github.io/#website", "url": "https://rwep2.github.io/", "name": "RWEP", "alternateName": ["RWEP Engine", "Read-Wire-Execute-Print"], "inLanguage": "en"}, {"@type": "SoftwareSourceCode", "name": "RWEP abstract model", "description": "A small, runnable model of the Read-Wire-Execute-Print cycle.", "codeRepository": "https://github.com/RWEP2/RWEP2.github.io", "programmingLanguage": "Python", "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://rwep2.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}}]}</script>
+</head>
+<body class="page-home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="24" height="24">RWEP</a>
+    <a data-nav href="/site/how-it-works/">How it works</a>
+    <a data-nav href="/site/rwep-vs-llm/" class="nav-secondary">vs LLMs</a>
+    <a data-nav href="/site/paper/">Paper</a>
+    <a data-nav href="/site/faq/" class="nav-secondary">FAQ</a>
+    <a data-nav href="/site/resources/" class="nav-secondary">Resources</a>
+    <a class="nav-repository" href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+    <a data-nav href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="hero-art" viewBox="0 0 760 820" role="img" aria-labelledby="hero-art-title"><title id="hero-art-title">A field of model weights fades into a small graph of readable steps that ends in the reply: No, you are 1 short.</title><defs><linearGradient id="weight-fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="weight-mask"><rect width="760" height="820" fill="url(#weight-fade)"/></mask></defs><g class="weights" mask="url(#weight-mask)"><text x="0" y="15">-0.352 -0.698 +0.302 -0.855 +0.072 -0.269 -0.884 +0.015 -0.925 -0.133 -0.860 -0.819 -0.151</text><text x="0" y="36">+0.654 -0.752 -0.554 +0.255 +0.895 +0.154 -0.207 +0.953 -0.907 +0.717 -0.421 -0.711 -0.764</text><text x="0" y="57">-0.383 +0.632 -0.639 +0.163 +0.278 -0.255 +0.095 -0.874 -0.881 -0.588 +0.361 -0.145 -0.372</text><text x="0" y="78">+0.171 -0.094 -0.400 +0.589 +0.398 -0.512 +0.149 +0.050 +0.750 +0.459 -0.424 +0.960 -0.764</text><text x="0" y="99">-0.164 +0.514 -0.696 -0.022 -0.922 +0.336 +0.529 +0.146 +0.751 -0.373 +0.391 +0.189 +0.160</text><text x="0" y="120">-0.088 +0.680 +0.889 -0.052 +0.328 -0.879 +0.403 +0.294 +0.986 +0.644 -0.431 -0.228 +0.337</text><text x="0" y="141">-0.955 -0.077 -0.664 -0.766 -0.882 +0.536 -0.741 -0.505 -0.218 +0.743 -0.839 -0.102 +0.099</text><text x="0" y="162">+0.767 +0.639 +0.728 -0.443 -0.169 -0.282 +0.768 +0.915 -0.698 -0.648 -0.536 -0.533 -0.030</text><text x="0" y="183">+0.178 -0.475 -0.992 -0.162 -0.261 +0.133 +0.906 +0.381 +0.031 +0.235 +0.352 -0.892 +0.799</text><text x="0" y="204">+0.560 +0.749 +0.596 -0.215 -0.202 -0.793 +0.269 -0.876 -0.865 -0.582 -0.675 -0.320 -0.895</text><text x="0" y="225">-1.000 -0.697 -0.797 -0.273 -0.949 +0.749 +0.228 -0.703 -0.495 -0.305 -0.272 -0.754 +0.698</text><text x="0" y="246">+0.986 -0.068 -0.032 -0.828 -0.796 -0.315 -0.470 +0.658 -0.677 -0.954 +0.902 +0.057 -0.707</text><text x="0" y="267">+0.086 -0.946 +0.056 +0.957 +0.727 +0.392 -0.478 -0.267 -0.666 +0.544 +0.065 +0.558 -0.341</text><text x="0" y="288">-0.554 +0.623 +0.970 +0.705 +0.612 +0.637 +0.480 -0.547 +0.035 -0.289 -0.942 -0.944 -0.441</text><text x="0" y="309">-0.482 +0.385 +0.913 -0.106 +0.874 +0.976 +0.910 -0.271 -0.559 -0.546 -0.607 -0.591 +0.248</text><text x="0" y="330">+0.801 +0.681 -0.041 +0.306 +0.599 -0.830 +0.321 +0.820 +0.565 +0.500 -0.044 -0.643 +0.578</text><text x="0" y="351">-0.335 +0.602 +0.943 -0.208 -0.197 +0.894 +0.450 -0.660 -0.746 -0.698 +0.810 +0.613 -0.708</text><text x="0" y="372">+0.653 +0.961 +0.315 -0.299 +0.097 -0.738 -0.972 +0.942 +0.299 +0.053 +0.867 -0.132 +0.743</text><text x="0" y="393">+0.652 -0.578 -0.496 -0.414 -0.519 +0.173 -0.481 -0.162 -0.738 +0.820 -0.292 -0.084 +0.167</text><text x="0" y="414">+0.809 -0.159 +0.835 +0.003 +0.064 +0.047 -0.963 -0.120 -0.634 -0.992 +0.598 -0.655 -0.053</text><text x="0" y="435">+0.450 +0.113 -0.348 +0.037 +0.111 +0.569 -0.788 +0.121 -0.503 -0.446 +0.545 +0.015 +0.123</text><text x="0" y="456">+0.520 +0.825 -0.114 +0.225 +0.011 +0.024 +0.385 -0.095 +0.067 -0.044 +0.883 +0.398 +0.753</text><text x="0" y="477">+0.884 -0.481 +0.119 +0.887 +0.680 -0.726 -0.757 -0.116 -0.855 -0.519 -0.854 +0.339 +0.568</text><text x="0" y="498">+0.794 -0.691 +0.432 +0.321 -0.714 +0.766 +0.935 -0.561 +0.905 -0.203 -0.025 +0.980 +0.665</text><text x="0" y="519">-0.677 -0.137 +0.031 -0.322 -0.609 -0.363 +0.444 -0.961 +0.108 -0.119 -0.964 -0.337 +0.248</text><text x="0" y="540">+0.025 -0.871 +0.970 +0.577 +0.943 -0.790 -0.469 -0.921 +0.558 -0.459 -0.741 -0.155 +0.823</text><text x="0" y="561">+0.638 -0.483 -0.701 +0.838 +0.141 +0.401 -0.821 -0.885 +0.376 -0.149 -0.855 +0.877 +0.269</text><text x="0" y="582">+0.603 -0.833 +0.712 -0.867 +0.726 -0.092 -0.322 +0.106 +0.853 -0.464 -0.742 +0.054 -0.523</text><text x="0" y="603">-0.781 -0.677 -0.899 -0.596 -0.376 -0.390 +0.519 -0.420 +0.000 -0.644 -0.306 -0.964 -0.499</text><text x="0" y="624">-0.969 +0.466 +0.102 -0.621 -0.050 +0.869 -0.787 +0.638 -0.136 -0.010 +0.669 -0.214 +0.013</text><text x="0" y="645">+0.375 +0.965 -0.315 +0.665 +0.413 +0.272 -0.191 -0.305 -0.891 -0.740 -0.859 +0.482 -0.489</text><text x="0" y="666">-0.674 -0.831 +0.683 +0.741 +0.341 -0.436 -0.516 -0.414 -0.081 -0.685 -0.108 -0.474 +0.924</text><text x="0" y="687">+0.945 +0.094 -0.511 +0.931 -0.381 -0.287 -0.998 -0.237 -0.051 +0.006 -0.598 +0.009 -0.990</text><text x="0" y="708">-0.472 -0.820 -0.201 -0.917 -0.955 -0.392 -0.534 +0.171 +0.058 +0.501 +0.315 +0.432 +0.758</text><text x="0" y="729">-0.221 -0.348 +0.969 -0.701 +0.448 +0.286 -0.912 +0.671 +0.784 +0.255 +0.468 +0.624 -0.721</text><text x="0" y="750">+0.048 +0.009 +0.670 +0.609 +0.653 +0.168 +0.786 +0.366 +0.387 -0.540 -0.938 -0.734 -0.279</text><text x="0" y="771">-0.790 +0.672 +0.117 +0.256 +0.252 +0.361 -0.021 -0.993 +0.595 +0.497 +0.006 +0.070 +0.319</text><text x="0" y="792">-0.868 +0.474 -0.496 -0.851 -0.469 +0.459 -0.590 +0.480 +0.951 -0.012 -0.235 -0.042 +0.367</text><text x="0" y="813">+0.534 +0.234 +0.286 -0.845 -0.705 -0.492 +0.486 -0.391 +0.136 -0.975 -0.879 -0.462 +0.344</text><text x="0" y="834">+0.384 +0.351 -0.418 +0.033 -0.071 -0.067 -0.763 +0.787 -0.601 +0.956 +0.873 -0.965 -0.082</text></g><g class="wires"><path class="stroke-wire appear-1" d="M330 142C330 210 330 210 330 278"/><path class="stroke-wire appear-1" d="M478 142C478 210 478 210 478 278"/><path class="stroke-wire appear-1" d="M626 142C626 210 648 210 648 278"/><path class="stroke-execute appear-2" d="M330 322C330 385 330 385 330 448"/><path class="stroke-execute appear-2" d="M478 322C478 385 563 385 563 448"/><path class="stroke-execute appear-2" d="M648 322C648 385 563 385 563 448"/><path class="stroke-execute appear-2" d="M330 492C330 530 446 530 446 568"/><path class="stroke-execute appear-2" d="M563 492C563 530 446 530 446 568"/><path class="stroke-print appear-3" d="M446 612C446 655 446 655 446 698"/></g><g class="node node-read appear-0"><rect x="278" y="98" width="104" height="44" rx="12"/><text x="330" y="126">afford</text></g><g class="node node-read appear-0"><rect x="430" y="98" width="96" height="44" rx="12"/><text x="478" y="126">pizza</text></g><g class="node node-read appear-0"><rect x="572" y="98" width="108" height="44" rx="12"/><text x="626" y="126">pasta</text></g><g class="node node-wire appear-1"><rect x="278" y="278" width="104" height="44" rx="12"/><text x="330" y="306">budget</text></g><g class="node node-wire appear-1"><rect x="403" y="278" width="150" height="44" rx="12"/><text x="478" y="306">price of pizza</text></g><g class="node node-wire appear-1"><rect x="569" y="278" width="158" height="44" rx="12"/><text x="648" y="306">price of pasta</text></g><g class="node node-execute appear-2"><rect x="298" y="448" width="64" height="44" rx="12"/><text x="330" y="476">20</text></g><g class="node node-execute appear-2"><rect x="492" y="448" width="142" height="44" rx="12"/><text x="563" y="476">12 + 9 = 21</text></g><g class="node node-execute appear-2"><rect x="370" y="568" width="152" height="44" rx="12"/><text x="446" y="596">20 − 21 = −1</text></g><g class="node node-print appear-3"><rect x="312" y="698" width="268" height="44" rx="12"/><text x="446" y="726">No, you are 1 short.</text></g></svg>
+  <div class="hero-copy">
+    <h1 id="hero-title"><span class="wordmark">RWEP</span> <span class="tagline">A language model written as code, not weights</span></h1>
+    <p>Ask a question in plain words. RWEP turns it into a small program, runs it and tells you the result, usually in milliseconds and without a GPU.</p>
+    <div class="actions">
+      <a class="button button-primary" href="/site/paper/">Read the paper</a>
+      <a class="button" href="#try">See it answer</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>What is RWEP?</h2>
+  <p>RWEP stands for <b>Read-Wire-Execute-Print</b>. A large language model multiplies its way through billions of stored weights to choose each next word. RWEP keeps what it knows as code and readable facts, so answering means <b>running a few steps, not calculating heavy weights</b>.</p>
+</section>
+
+<section class="band" aria-labelledby="cycle-title">
+  <div class="wide">
+    <h2 id="cycle-title">One question, four stages</h2>
+    <figure class="cycle">
+      <div class="cycle-outside">
+        <p class="cycle-card"><b>Your question</b><span>plain language</span></p>
+        <p class="cycle-card"><b>Reply</b><span>and the steps behind it</span></p>
+      </div>
+      <div class="cycle-engine">
+        <p class="cycle-name">RWEP engine</p>
+        <ol class="cycle-stages">
+          <li class="tone-read"><i>1</i><b>Read</b><span>Give each word a meaning</span></li>
+          <li class="tone-wire"><i>2</i><b>Wire</b><span>Connect meanings into steps</span></li>
+          <li class="tone-execute"><i>3</i><b>Execute</b><span>Run every step exactly</span></li>
+          <li class="tone-print"><i>4</i><b>Print</b><span>Say the result in words</span></li>
+        </ol>
+        <p class="cycle-world"><b>World</b><span>Facts and rules stored as readable data. Reading and executing both use it, and you can edit it without training.</span></p>
+      </div>
+      <figcaption><b>Fig. 1.</b> A question enters on one side and a reply leaves on the other. Between them is a program built for that question. <a href="/site/how-it-works/">Follow one question through each stage</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wide" id="try" aria-labelledby="try-title">
+  <h2 id="try-title">Watch the abstract model answer</h2>
+  <p class="lead">Pick a question. The shop knows a budget of 20, a pizza at 12 and pasta at 9. It also sells kitchen goods: it expects the kettle on Wednesday, but has no delivery day for the toaster.</p>
+  <div class="demo" data-demo><div class="questions" role="tablist" aria-label="Example questions"><button type="button" class="question" role="tab" id="question-0" aria-controls="trace-0" aria-selected="true">Can I afford the pizza and the pasta?</button><button type="button" class="question" role="tab" id="question-1" aria-controls="trace-1" aria-selected="false">If I add 5, can I afford the pizza and the pasta?</button><button type="button" class="question" role="tab" id="question-2" aria-controls="trace-2" aria-selected="false">Which is cheaper, the pizza or the pasta?</button><button type="button" class="question" role="tab" id="question-3" aria-controls="trace-3" aria-selected="false">Will the toaster arrive before Friday?</button></div><div class="traces"><div class="trace" role="tabpanel" id="trace-0" aria-labelledby="question-0" tabindex="0"><p class="trace-question">Can I afford the pizza and the pasta?</p><div class="trace-stage tone-read"><p class="trace-label">Read</p><ul class="word-chips"><li class="is-filler"><b>can</b><span>filler</span></li><li class="is-filler"><b>i</b><span>filler</span></li><li class=""><b>afford</b><span>goal</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pizza</b><span>item</span></li><li class="is-filler"><b>and</b><span>filler</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pasta</b><span>item</span></li></ul></div><div class="trace-stage tone-wire"><p class="trace-label">Wire</p><ol class="step-list"><li><b>price of pizza</b><span>look up</span></li><li><b>price of pasta</b><span>look up</span></li><li><b>total</b><span>add price of pizza, price of pasta</span></li><li><b>budget</b><span>look up</span></li><li><b>money left</b><span>subtract budget, total</span></li></ol></div><div class="trace-stage tone-execute"><p class="trace-label">Execute</p><dl class="result-list"><div><dt>price of pizza</dt><dd>12</dd></div><div><dt>price of pasta</dt><dd>9</dd></div><div><dt>total</dt><dd>21</dd></div><div><dt>budget</dt><dd>20</dd></div><div><dt>money left</dt><dd>-1</dd></div></dl></div><div class="trace-stage tone-print"><p class="trace-label">Print</p><p class="reply">No, you are 1 short.</p></div></div><div class="trace" role="tabpanel" id="trace-1" aria-labelledby="question-1" tabindex="0"><p class="trace-question">If I add 5, can I afford the pizza and the pasta?</p><div class="trace-stage tone-read"><p class="trace-label">Read</p><ul class="word-chips"><li class="is-filler"><b>if</b><span>filler</span></li><li class="is-filler"><b>i</b><span>filler</span></li><li class=""><b>add</b><span>change</span></li><li class=""><b>5</b><span>amount</span></li><li class="is-filler"><b>can</b><span>filler</span></li><li class="is-filler"><b>i</b><span>filler</span></li><li class=""><b>afford</b><span>goal</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pizza</b><span>item</span></li><li class="is-filler"><b>and</b><span>filler</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pasta</b><span>item</span></li></ul></div><div class="trace-stage tone-wire"><p class="trace-label">Wire</p><ol class="step-list"><li><b>price of pizza</b><span>look up</span></li><li><b>price of pasta</b><span>look up</span></li><li><b>total</b><span>add price of pizza, price of pasta</span></li><li><b>budget</b><span>look up</span></li><li><b>extra</b><span>from the question 5</span></li><li><b>raised budget</b><span>add budget, extra</span></li><li><b>money left</b><span>subtract raised budget, total</span></li></ol></div><div class="trace-stage tone-execute"><p class="trace-label">Execute</p><dl class="result-list"><div><dt>price of pizza</dt><dd>12</dd></div><div><dt>price of pasta</dt><dd>9</dd></div><div><dt>total</dt><dd>21</dd></div><div><dt>budget</dt><dd>20</dd></div><div><dt>extra</dt><dd>5</dd></div><div><dt>raised budget</dt><dd>25</dd></div><div><dt>money left</dt><dd>4</dd></div></dl></div><div class="trace-stage tone-print"><p class="trace-label">Print</p><p class="reply">With 5 more: Yes, with 4 left.</p></div></div><div class="trace" role="tabpanel" id="trace-2" aria-labelledby="question-2" tabindex="0"><p class="trace-question">Which is cheaper, the pizza or the pasta?</p><div class="trace-stage tone-read"><p class="trace-label">Read</p><ul class="word-chips"><li class="is-filler"><b>which</b><span>filler</span></li><li class="is-filler"><b>is</b><span>filler</span></li><li class=""><b>cheaper</b><span>goal</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pizza</b><span>item</span></li><li class="is-filler"><b>or</b><span>filler</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pasta</b><span>item</span></li></ul></div><div class="trace-stage tone-wire"><p class="trace-label">Wire</p><ol class="step-list"><li><b>price of pizza</b><span>look up</span></li><li><b>price of pasta</b><span>look up</span></li><li><b>lowest</b><span>smallest of price of pizza, price of pasta</span></li><li><b>highest</b><span>largest of price of pizza, price of pasta</span></li><li><b>difference</b><span>subtract highest, lowest</span></li></ol></div><div class="trace-stage tone-execute"><p class="trace-label">Execute</p><dl class="result-list"><div><dt>price of pizza</dt><dd>12</dd></div><div><dt>price of pasta</dt><dd>9</dd></div><div><dt>lowest</dt><dd>9</dd></div><div><dt>highest</dt><dd>12</dd></div><div><dt>difference</dt><dd>3</dd></div></dl></div><div class="trace-stage tone-print"><p class="trace-label">Print</p><p class="reply">The pasta is cheaper, by 3.</p></div></div><div class="trace" role="tabpanel" id="trace-3" aria-labelledby="question-3" tabindex="0"><p class="trace-question">Will the toaster arrive before Friday?</p><div class="trace-stage tone-read"><p class="trace-label">Read</p><ul class="word-chips"><li class="is-filler"><b>will</b><span>filler</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>toaster</b><span>item</span></li><li class=""><b>arrive</b><span>goal</span></li><li class=""><b>before</b><span>limit</span></li><li class=""><b>friday</b><span>day</span></li></ul></div><div class="trace-stage tone-wire"><p class="trace-label">Wire</p><ol class="step-list"><li><b>delivery day for toaster</b><span>look up</span></li><li><b>deadline</b><span>from the question friday</span></li><li><b>days to spare</b><span>subtract deadline, delivery day for toaster</span></li></ol></div><div class="trace-stage tone-execute"><p class="trace-label">Execute</p><dl class="result-list"><div><dt>delivery day for toaster</dt><dd>unknown</dd></div><div><dt>deadline</dt><dd>5</dd></div><div><dt>days to spare</dt><dd>unknown</dd></div></dl></div><div class="trace-stage tone-print"><p class="trace-label">Print</p><p class="reply">I don&#x27;t know: no delivery day for toaster is recorded.</p></div></div></div></div>
+  <p class="note">These traces come from running the <a href="/site/paper/#read">published abstract model</a>. It is a small teaching version, not the full engine.</p>
+</section>
+
+<section class="wide" aria-labelledby="benefits-title">
+  <h2 id="benefits-title">What you gain when the model is code</h2>
+  <ol class="ruled">
+    <li class="tone-read">
+      <h3>Fast replies</h3>
+      <p>Only the steps a question needs are run. Across 16 kinds of message, the full engine's median reply took 7 to 92 ms on a laptop CPU.</p>
+    </li>
+    <li class="tone-wire">
+      <h3>Ordinary hardware</h3>
+      <p>There is no weight file to download or hold in memory, and no GPU to rent. The questions and the data can stay on your own machine.</p>
+    </li>
+    <li class="tone-execute">
+      <h3>Exact arithmetic</h3>
+      <p>Totals, limits and comparisons are calculated, not predicted. The same question over the same facts takes the same steps.</p>
+    </li>
+    <li class="tone-print">
+      <h3>Reasons you can check</h3>
+      <p>Every reply has a list of steps behind it. If the reply looks wrong, you can see which step to question.</p>
+    </li>
+    <li class="tone-read">
+      <h3>Edits without retraining</h3>
+      <p>Change a fact and the next reply uses it. What-if questions run on the side and leave your real facts alone.</p>
+    </li>
+  </ol>
+  <dl class="facts">
+    <div><dt>Middle reply time</dt><dd>about 11 ms</dd></div>
+    <div><dt>Hardware used</dt><dd>Laptop CPU</dd></div>
+    <div><dt>Model weights</dt><dd>None</dd></div>
+    <div class="facts-note"><dt class="visually-hidden">How this was measured</dt><dd>Full engine, Apple M1 Pro, December 2026. The middle value is the median across 16 kinds of message. <a href="/site/paper/#reply-time">See every timing</a>.</dd></div>
+  </dl>
+</section>
+
+<section class="band" aria-labelledby="paper-title">
+  <div class="wide paper-teaser">
+    <div>
+      <h2 id="paper-title">Read the paper, run the code</h2>
+      <p class="lead">The paper explains the idea with short listings from an abstract model. The model is one Python file with no dependencies, licensed under GPL-2.0-or-later.</p>
+      <pre class="command"><code>python3 abstract/rwep_abstract.py "Can I afford the pizza?"
+<span class="code-string">Yes, with 8 left.</span></code></pre>
+      <div class="actions">
+        <a class="button button-primary" href="/site/paper/">Open the paper</a>
+        <a class="button" href="https://github.com/RWEP2/RWEP2.github.io">View on GitHub</a>
+      </div>
+    </div>
+    <a class="mini-sheet" href="/site/paper/" aria-label="Open the RWEP paper">
+      <span class="mini-title">RWEP: A Language Model Written as Code</span>
+      <span class="mini-author">Abhishek Sengar</span>
+      <span class="mini-heading">Abstract</span>
+      <span class="mini-text">Large language models store what they have learned as numeric weights and compute with all of them to produce each word. We describe a different arrangement, in which a language system is written as code.</span>
+      <span class="mini-code"><code><span class="code-keyword">def</span> answer(message: str, world: World) -&gt; str:
+    meanings = read(message, world)
+    steps = wire(meanings)
+    results = execute(steps, world)
+    <span class="code-keyword">return</span> print_reply(steps, results)</code></span>
+    </a>
+  </div>
+</section>
+
+<section class="wide" aria-labelledby="questions-title">
+  <h2 id="questions-title">Common questions</h2>
+  <div class="faq-list"><section><h3>What does RWEP stand for?</h3><p>RWEP stands for Read-Wire-Execute-Print. Those are the four stages every message goes through: read the words, wire them into a graph of steps, execute the steps, and print the result as a sentence.</p></section><section><h3>Is RWEP a large language model?</h3><p>It does a similar job, taking plain language in and giving plain language back, but it is built differently. A large language model stores what it learned as billions of numeric weights. RWEP keeps its knowledge and reasoning as code and readable data, and covers a narrower range of topics.</p></section><section><h3>Does RWEP need a GPU?</h3><p>No. RWEP runs on an ordinary CPU. There are no weights to load and no large matrix calculations to do for each word.</p></section><section><h3>What is RWEP not good at?</h3><p>Open-ended writing, broad general knowledge and topics it has not been taught. A neural large language model is the better choice for those.</p></section></div>
+  <p class="note"><a href="/site/faq/">Read all the questions</a> or <a href="/site/rwep-vs-llm/">compare RWEP with large language models</a>.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p><b>RWEP</b> Read-Wire-Execute-Print. A language model written as code.</p>
+      <a href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/site/how-it-works/">How it works</a>
+      <a href="/site/rwep-vs-llm/">RWEP vs LLMs</a>
+      <a href="/site/paper/">Paper</a>
+      <a href="/site/paper/rwep-paper.pdf">Paper (PDF)</a>
+      <a href="/site/faq/">FAQ</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="copyright">© 2026 Abhishek Sengar</p>
+    <span class="stage-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
+</body>
+</html>

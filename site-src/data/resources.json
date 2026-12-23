@@ -1,0 +1,346 @@
+{
+  "groups": [
+    {
+      "id": "model-docs",
+      "title": "Official language model documentation",
+      "lead": "Guides and API references written by the companies that make the models. Start here for model names, limits and prices, which change often.",
+      "links": [
+        {
+          "name": "OpenAI API documentation",
+          "url": "https://developers.openai.com/api/docs",
+          "summary": "Guides and reference for building with OpenAI models."
+        },
+        {
+          "name": "Claude documentation",
+          "url": "https://platform.claude.com/docs/en/home",
+          "summary": "Anthropic's guides to Claude models, prompting, tools and the API."
+        },
+        {
+          "name": "Gemini API documentation",
+          "url": "https://aistudio.google.com/docs",
+          "summary": "Google's guides for the Gemini models and API."
+        },
+        {
+          "name": "Llama models",
+          "url": "https://github.com/meta-llama/llama-models",
+          "summary": "Meta's repository for the Llama models, with model cards and licences."
+        },
+        {
+          "name": "Mistral documentation",
+          "url": "https://docs.mistral.ai/",
+          "summary": "Models, API and deployment guides from Mistral AI."
+        },
+        {
+          "name": "Cohere documentation",
+          "url": "https://docs.cohere.com/",
+          "summary": "Text generation, embeddings and reranking for search."
+        },
+        {
+          "name": "DeepSeek API documentation",
+          "url": "https://api-docs.deepseek.com/",
+          "summary": "How to call DeepSeek models."
+        },
+        {
+          "name": "Qwen documentation",
+          "url": "https://qwen.readthedocs.io/en/latest/",
+          "summary": "Running, fine-tuning and deploying the Qwen models."
+        },
+        {
+          "name": "Amazon Bedrock user guide",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+          "summary": "Models from several companies through one AWS service."
+        },
+        {
+          "name": "Microsoft Foundry documentation",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/",
+          "summary": "Building with language models on Azure."
+        }
+      ]
+    },
+    {
+      "id": "run-locally",
+      "title": "Run a language model on your own computer",
+      "lead": "Tools for running neural models without a cloud service. They still load weights, so check how much memory a model needs first.",
+      "links": [
+        {
+          "name": "Ollama documentation",
+          "url": "https://docs.ollama.com/",
+          "summary": "Download a model and chat with it from the command line."
+        },
+        {
+          "name": "llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp",
+          "summary": "Language model inference in C and C++, including on a CPU."
+        },
+        {
+          "name": "Hugging Face Transformers",
+          "url": "https://huggingface.co/docs/transformers/index",
+          "summary": "The widely used Python library for loading and running models."
+        },
+        {
+          "name": "vLLM documentation",
+          "url": "https://docs.vllm.ai/en/latest/",
+          "summary": "Serving models to many users at once."
+        },
+        {
+          "name": "ONNX Runtime documentation",
+          "url": "https://onnxruntime.ai/docs/",
+          "summary": "Running trained models across many kinds of hardware."
+        },
+        {
+          "name": "OpenVINO documentation",
+          "url": "https://docs.openvino.ai/",
+          "summary": "Intel's toolkit for faster inference on its hardware."
+        },
+        {
+          "name": "MLX documentation",
+          "url": "https://ml-explore.github.io/mlx/build/html/index.html",
+          "summary": "Apple's array framework for machine learning on Apple silicon."
+        },
+        {
+          "name": "PyTorch documentation",
+          "url": "https://docs.pytorch.org/docs/stable/index.html",
+          "summary": "The framework that many language models are built with."
+        }
+      ]
+    },
+    {
+      "id": "how-models-work",
+      "title": "Learn how language models work",
+      "lead": "Courses, a textbook and the papers behind today's models.",
+      "links": [
+        {
+          "name": "Introduction to Large Language Models",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm",
+          "summary": "A short lesson from Google's Machine Learning Crash Course."
+        },
+        {
+          "name": "Machine Learning Glossary",
+          "url": "https://developers.google.com/machine-learning/glossary",
+          "summary": "Google's definitions of terms such as token, weight and parameter."
+        },
+        {
+          "name": "Hugging Face LLM Course",
+          "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+          "summary": "A free, hands-on course on Transformers and language models."
+        },
+        {
+          "name": "Speech and Language Processing",
+          "url": "https://web.stanford.edu/~jurafsky/slp3/",
+          "summary": "The draft third edition of Jurafsky and Martin's textbook, free to read."
+        },
+        {
+          "name": "Stanford CS224N",
+          "url": "https://web.stanford.edu/class/cs224n/",
+          "summary": "Course page for Natural Language Processing with Deep Learning."
+        },
+        {
+          "name": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "summary": "The 2017 paper that introduced the Transformer."
+        },
+        {
+          "name": "Language Models are Few-Shot Learners",
+          "url": "https://arxiv.org/abs/2005.14165",
+          "summary": "The GPT-3 paper."
+        },
+        {
+          "name": "Scaling Laws for Neural Language Models",
+          "url": "https://arxiv.org/abs/2001.08361",
+          "summary": "How model size, data and computing power affect performance."
+        }
+      ]
+    },
+    {
+      "id": "code-and-models",
+      "title": "Language models that use code and tools",
+      "lead": "Research close to RWEP's main idea: let a program do the exact part.",
+      "links": [
+        {
+          "name": "PAL: Program-aided Language Models",
+          "url": "https://arxiv.org/abs/2211.10435",
+          "summary": "A neural model writes a program, and an interpreter works out the answer."
+        },
+        {
+          "name": "Toolformer",
+          "url": "https://arxiv.org/abs/2302.04761",
+          "summary": "A language model learns when to call tools such as a calculator."
+        },
+        {
+          "name": "A Survey on Hallucination in Large Language Models",
+          "url": "https://arxiv.org/abs/2311.05232",
+          "summary": "Why models state things that are not true, and ways to reduce it."
+        },
+        {
+          "name": "Language Models Don't Always Say What They Think",
+          "url": "https://arxiv.org/abs/2305.04388",
+          "summary": "Evidence that a model's written explanation can differ from its real reasons."
+        }
+      ]
+    },
+    {
+      "id": "symbolic-ai",
+      "title": "Symbolic and neurosymbolic AI",
+      "lead": "The older tradition that RWEP builds on, and work that joins it with neural networks.",
+      "links": [
+        {
+          "name": "Neurosymbolic AI: The 3rd Wave",
+          "url": "https://arxiv.org/abs/2012.05876",
+          "summary": "An overview of combining learning with reasoning, cited in the RWEP paper."
+        },
+        {
+          "name": "Logic-Based Artificial Intelligence",
+          "url": "https://plato.stanford.edu/entries/logic-ai/",
+          "summary": "Background from the Stanford Encyclopedia of Philosophy."
+        },
+        {
+          "name": "Computational Linguistics",
+          "url": "https://plato.stanford.edu/entries/computational-linguistics/",
+          "summary": "How computers have been used to understand language."
+        },
+        {
+          "name": "SWI-Prolog manual",
+          "url": "https://www.swi-prolog.org/pldoc/doc_for?object=manual",
+          "summary": "Reference for a popular logic programming system."
+        },
+        {
+          "name": "Z3 guide",
+          "url": "https://microsoft.github.io/z3guide/",
+          "summary": "Microsoft Research's theorem prover, with examples that run in the browser."
+        },
+        {
+          "name": "clingo",
+          "url": "https://potassco.org/clingo/",
+          "summary": "Answer set programming: describe a problem and let the solver find solutions."
+        },
+        {
+          "name": "RDF 1.1 Primer",
+          "url": "https://www.w3.org/TR/rdf11-primer/",
+          "summary": "The W3C introduction to storing facts as linked data."
+        },
+        {
+          "name": "OWL 2 overview",
+          "url": "https://www.w3.org/TR/owl2-overview/",
+          "summary": "The W3C standard for describing concepts and how they relate."
+        }
+      ]
+    },
+    {
+      "id": "language-tools",
+      "title": "Tools for working with language",
+      "lead": "Libraries and data for splitting, tagging and parsing text.",
+      "links": [
+        {
+          "name": "spaCy 101",
+          "url": "https://spacy.io/usage/spacy-101",
+          "summary": "The main ideas of the spaCy library, explained for beginners."
+        },
+        {
+          "name": "NLTK",
+          "url": "https://www.nltk.org/",
+          "summary": "A Python toolkit often used for teaching language processing."
+        },
+        {
+          "name": "Stanza",
+          "url": "https://stanfordnlp.github.io/stanza/",
+          "summary": "Stanford's Python tools for analysing text in many languages."
+        },
+        {
+          "name": "Universal Dependencies",
+          "url": "https://universaldependencies.org/",
+          "summary": "A shared way to describe grammar across languages."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python for the abstract model",
+      "lead": "The parts of Python that help when you read, change or extend the code.",
+      "links": [
+        {
+          "name": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/index.html",
+          "summary": "The official starting point for the language."
+        },
+        {
+          "name": "fractions",
+          "url": "https://docs.python.org/3/library/fractions.html",
+          "summary": "Exact numbers, used for every calculation in the abstract model."
+        },
+        {
+          "name": "dataclasses",
+          "url": "https://docs.python.org/3/library/dataclasses.html",
+          "summary": "Used for worlds, meanings and steps."
+        },
+        {
+          "name": "typing",
+          "url": "https://docs.python.org/3/library/typing.html",
+          "summary": "Type hints, used throughout the code."
+        },
+        {
+          "name": "graphlib",
+          "url": "https://docs.python.org/3/library/graphlib.html",
+          "summary": "Sorts a graph so that each step runs after the ones it needs."
+        },
+        {
+          "name": "unittest",
+          "url": "https://docs.python.org/3/library/unittest.html",
+          "summary": "The testing tool behind the model's tests."
+        }
+      ]
+    },
+    {
+      "id": "evaluation-and-rules",
+      "title": "Evaluation, safety and licences",
+      "lead": "How AI systems are measured, governed and shared.",
+      "links": [
+        {
+          "name": "HELM",
+          "url": "https://crfm.stanford.edu/helm/",
+          "summary": "Stanford's open framework for evaluating language models."
+        },
+        {
+          "name": "MLPerf Inference",
+          "url": "https://mlcommons.org/benchmarks/inference-datacenter/",
+          "summary": "Industry benchmarks for how fast systems run trained models."
+        },
+        {
+          "name": "NIST AI Risk Management Framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "summary": "US guidance on managing AI risks."
+        },
+        {
+          "name": "EU AI Act",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+          "summary": "The European Commission's page on its AI law."
+        },
+        {
+          "name": "GNU GPL version 2",
+          "url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+          "summary": "The full text of the licence used by the abstract model."
+        },
+        {
+          "name": "SPDX: GPL-2.0-or-later",
+          "url": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+          "summary": "The standard short name for that licence."
+        }
+      ]
+    }
+  ],
+  "page_links": {
+    "how-it-works": [
+      "fractions",
+      "graphlib",
+      "Logic-Based Artificial Intelligence",
+      "PAL: Program-aided Language Models"
+    ],
+    "rwep-vs-llm": [
+      "Introduction to Large Language Models",
+      "OpenAI API documentation",
+      "Claude documentation",
+      "Gemini API documentation",
+      "Ollama documentation",
+      "Language Models Don't Always Say What They Think"
+    ]
+  }
+}

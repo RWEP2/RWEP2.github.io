@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How RWEP Works: Read, Wire, Execute, Print</title>
+<meta name="description" content="Follow one question through the RWEP cycle. See how words become meanings, meanings become a graph of steps, and steps become an exact, explainable reply.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rwep2.github.io/site/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RWEP">
+<meta property="og:title" content="How RWEP Works: Read, Wire, Execute, Print">
+<meta property="og:description" content="Follow one question through the RWEP cycle. See how words become meanings, meanings become a graph of steps, and steps become an exact, explainable reply.">
+<meta property="og:url" content="https://rwep2.github.io/site/how-it-works/">
+<meta property="og:image" content="https://rwep2.github.io/site/media/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RWEP: a language model written as code, not weights. Read, Wire, Execute, Print.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#f4f7fd">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=ac92053f">
+<script src="/site/site.js?v=897490fb" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://rwep2.github.io/site/how-it-works/#page", "url": "https://rwep2.github.io/site/how-it-works/", "name": "How RWEP Works: Read, Wire, Execute, Print", "description": "Follow one question through the RWEP cycle. See how words become meanings, meanings become a graph of steps, and steps become an exact, explainable reply.", "inLanguage": "en", "dateModified": "2026-12", "isPartOf": {"@id": "https://rwep2.github.io/#website"}, "headline": "How RWEP works: Read, Wire, Execute, Print", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://rwep2.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12", "image": "https://rwep2.github.io/site/media/social-card.png", "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RWEP", "item": "https://rwep2.github.io/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "https://rwep2.github.io/site/how-it-works/"}]}]}</script>
+</head>
+<body class="page-guide">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="24" height="24">RWEP</a>
+    <a data-nav aria-current="page" href="/site/how-it-works/">How it works</a>
+    <a data-nav href="/site/rwep-vs-llm/" class="nav-secondary">vs LLMs</a>
+    <a data-nav href="/site/paper/">Paper</a>
+    <a data-nav href="/site/faq/" class="nav-secondary">FAQ</a>
+    <a data-nav href="/site/resources/" class="nav-secondary">Resources</a>
+    <a class="nav-repository" href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+    <a data-nav href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+  </nav>
+</header>
+<main id="main">
+<header class="page-head">
+  <h1>How RWEP works</h1>
+  <p>Read-Wire-Execute-Print is a cycle: every message goes through the same four stages. Here is one question, from the words you type to the reply.</p>
+</header>
+<div class="wide">
+  <p class="walkthrough-question"><span>The question</span>Can I afford the pizza and the pasta?</p>
+  <ol class="walkthrough">
+    <li class="tone-read" id="read">
+      <div class="stage-copy"><h2>Read</h2>
+      <p>RWEP goes through the message word by word and gives each word a role. Some words name a goal, some name a thing, and some don't matter for this question.</p>
+      <p>No sentence is generated yet. Reading only decides what was said.</p></div>
+      <div class="stage-result"><ul class="word-chips"><li class="is-filler"><b>can</b><span>filler</span></li><li class="is-filler"><b>i</b><span>filler</span></li><li class=""><b>afford</b><span>goal</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pizza</b><span>item</span></li><li class="is-filler"><b>and</b><span>filler</span></li><li class="is-filler"><b>the</b><span>filler</span></li><li class=""><b>pasta</b><span>item</span></li></ul></div>
+    </li>
+    <li class="tone-wire" id="wire">
+      <div class="stage-copy"><h2>Wire</h2>
+      <p>The meanings are connected into a graph of steps. Each step names an operation and the steps it depends on.</p>
+      <p>This is the program that answers your question. If the pieces don't fit together, nothing runs and RWEP says it can't read the question.</p></div>
+      <div class="stage-result"><ol class="step-list"><li><b>price of pizza</b><span>look up</span></li><li><b>price of pasta</b><span>look up</span></li><li><b>total</b><span>add price of pizza, price of pasta</span></li><li><b>budget</b><span>look up</span></li><li><b>money left</b><span>subtract budget, total</span></li></ol></div>
+    </li>
+    <li class="tone-execute" id="execute">
+      <div class="stage-copy"><h2>Execute</h2>
+      <p>The steps run in order against the world, which holds facts such as prices and budgets. Arithmetic uses exact numbers.</p>
+      <p>In the abstract model, a missing fact becomes <em>unknown</em>, and so does every step that needs it. It doesn't quietly turn into zero.</p></div>
+      <div class="stage-result"><dl class="result-list"><div><dt>price of pizza</dt><dd>12</dd></div><div><dt>price of pasta</dt><dd>9</dd></div><div><dt>total</dt><dd>21</dd></div><div><dt>budget</dt><dd>20</dd></div><div><dt>money left</dt><dd>-1</dd></div></dl></div>
+    </li>
+    <li class="tone-print" id="print">
+      <div class="stage-copy"><h2>Print</h2>
+      <p>The last result is put into words. The sentence is written from values that have already been worked out, so the wording can't change the answer.</p></div>
+      <div class="stage-result"><p class="reply">No, you are 1 short.</p></div>
+    </li>
+  </ol>
+</div>
+<section class="band">
+  <div class="wide prose">
+    <h2>What if you change something?</h2>
+    <p>Facts live outside the code that reasons about them. Change the price of the pizza and the next reply uses the new price. Nothing is retrained.</p>
+    <p>A question such as "If I add 5, can I afford both?" adds its own step to the graph. The budget in the world stays at 20, so asking never changes your data.</p>
+    <h2>The whole cycle in code</h2>
+    <p>In the abstract model, the four stages are four function calls:</p>
+    <pre class="listing"><code><span class="code-keyword">def</span> answer(message: str, world: World) -&gt; str:
+    meanings = read(message, world)
+    steps = wire(meanings)
+    results = execute(steps, world)
+    <span class="code-keyword">return</span> print_reply(steps, results)</code></pre>
+    <p><a href="/site/paper/">The paper</a> shows how each function is written.</p>
+  </div>
+</section>
+<section class="wide" aria-labelledby="official-links">
+  <h2 id="official-links">Official documentation and further reading</h2>
+  <ul class="resource-links"><li><a href="https://docs.python.org/3/library/fractions.html" rel="noopener external">fractions</a><span class="resource-host">docs.python.org</span><p>Exact numbers, used for every calculation in the abstract model.</p></li><li><a href="https://docs.python.org/3/library/graphlib.html" rel="noopener external">graphlib</a><span class="resource-host">docs.python.org</span><p>Sorts a graph so that each step runs after the ones it needs.</p></li><li><a href="https://plato.stanford.edu/entries/logic-ai/" rel="noopener external">Logic-Based Artificial Intelligence</a><span class="resource-host">plato.stanford.edu</span><p>Background from the Stanford Encyclopedia of Philosophy.</p></li><li><a href="https://arxiv.org/abs/2211.10435" rel="noopener external">PAL: Program-aided Language Models</a><span class="resource-host">arxiv.org</span><p>A neural model writes a program, and an interpreter works out the answer.</p></li></ul>
+  <p class="note"><a href="/site/resources/">See all language model resources</a>.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p><b>RWEP</b> Read-Wire-Execute-Print. A language model written as code.</p>
+      <a href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/site/how-it-works/">How it works</a>
+      <a href="/site/rwep-vs-llm/">RWEP vs LLMs</a>
+      <a href="/site/paper/">Paper</a>
+      <a href="/site/paper/rwep-paper.pdf">Paper (PDF)</a>
+      <a href="/site/faq/">FAQ</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="copyright">© 2026 Abhishek Sengar</p>
+    <span class="stage-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
+</body>
+</html>

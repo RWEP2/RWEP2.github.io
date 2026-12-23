@@ -1,0 +1,53 @@
+<header class="page-head">
+  <h1>RWEP vs large language models</h1>
+  <p>Both take plain language in and give plain language back. The difference is where the thinking is kept: in code you can read, or in weights you can't.</p>
+</header>
+<div class="wide">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of RWEP and large language models">
+  <table class="comparison">
+    <thead><tr><td></td><th scope="col">RWEP</th><th scope="col">Neural large language model</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">What it learned is kept as</th><td>Code, rules and readable facts</td><td>Millions to trillions of numeric weights</td></tr>
+      <tr><th scope="row">How it answers</th><td>Builds a small program and runs it once</td><td>Predicts the reply one token at a time</td></tr>
+      <tr><th scope="row">Work per question</th><td>Only the steps that question needs</td><td>A pass through the network for each token</td></tr>
+      <tr><th scope="row">Usual hardware</th><td>An ordinary CPU</td><td>A GPU or similar accelerator for larger models</td></tr>
+      <tr><th scope="row">Arithmetic</th><td>Calculated exactly</td><td>Predicted, unless it calls a tool</td></tr>
+      <tr><th scope="row">Explanation</th><td>The steps that produced the reply</td><td>Text that may not match the internal computation</td></tr>
+      <tr><th scope="row">Changing a fact</th><td>Edit the fact</td><td>Retrain, fine-tune or add it to the prompt</td></tr>
+      <tr><th scope="row">Range of topics</th><td>Narrow: what it has been taught</td><td>Very broad</td></tr>
+      <tr><th scope="row">Open-ended writing</th><td>Weak</td><td>Strong</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="choices">
+    <section class="tone-wire"><h2>Choose RWEP when</h2>
+      <ul>
+        <li>the answer can be worked out from facts and rules</li>
+        <li>a reply has to be quick on modest hardware</li>
+        <li>someone will ask "how did you get that?"</li>
+        <li>prices, stock or policies change often</li>
+      </ul></section>
+    <section class="tone-read"><h2>Choose a neural LLM when</h2>
+      <ul>
+        <li>you want drafts, summaries or creative writing</li>
+        <li>questions could be about almost anything</li>
+        <li>the input is long, messy or in many languages</li>
+        <li>a good approximate answer is enough</li>
+      </ul></section>
+  </div>
+</div>
+<section class="band">
+  <div class="wide prose">
+    <h2>Why running code is quicker than calculating weights</h2>
+    <p>A neural model does roughly the same amount of arithmetic for every token it writes, whether the question is easy or hard. A larger model means more arithmetic each time.</p>
+    <p>RWEP's work grows with the question instead. Checking a budget needs a few look-ups, an addition and a subtraction. In our timings the full engine replied in {{fastest-reply}} to {{slowest-reply}} ms on a laptop CPU. We haven't published a side-by-side benchmark against a neural model, so treat this as RWEP's own speed and not a ratio.</p>
+    <h2>Can you use both?</h2>
+    <p>Yes, in principle. Exact questions can go to RWEP and open-ended ones to a neural model. A question that RWEP can't wire into steps is a natural one to pass on.</p>
+    <p><a href="/site/how-it-works/">See how RWEP answers a question</a> or <a href="/site/paper/">read the paper</a>.</p>
+  </div>
+</section>
+<section class="wide" aria-labelledby="official-links">
+  <h2 id="official-links">Official documentation and further reading</h2>
+  {{official-links rwep-vs-llm}}
+  <p class="note"><a href="/site/resources/">See all language model resources</a>.</p>
+</section>

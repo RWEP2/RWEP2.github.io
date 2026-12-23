@@ -1,0 +1,94 @@
+<div class="paper-toolbar">
+  <p>Preprint, December 2026</p>
+  <div class="actions"><a class="button button-primary" href="/site/paper/rwep-paper.pdf">Download PDF</a><a class="button" href="#cite">Cite</a></div>
+</div>
+<article class="paper">
+  <section class="sheet">
+    <header class="paper-title">
+      <h1>RWEP: A Language Model Written as Code</h1>
+      <p>Abhishek Sengar</p>
+      <p class="paper-date">December 2026</p>
+    </header>
+    <div class="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Large language models store what they have learned as numeric weights and compute with all of them to produce each word. We describe a different arrangement, in which a language system is written as code. RWEP answers a message in four stages: it <em>reads</em> each word into a meaning, <em>wires</em> the meanings into a graph of steps, <em>executes</em> the steps over stored facts, and <em>prints</em> the result as a sentence. The reply comes from a short program that can be inspected. We present an abstract model of this cycle, small enough to read in one sitting, and report reply times of {{fastest-reply}} to {{slowest-reply}} ms on a laptop CPU for the complete engine. The approach trades breadth for speed, exact calculation and a visible chain of reasons.</p>
+    </div>
+    <h2 id="introduction"><span>1</span>Introduction</h2>
+    <p>Many everyday questions have an exact answer. Whether two items fit a budget depends on two prices, a sum and a comparison. A neural language model [1] can answer such a question, but it does so by predicting words, using the same large computation it would use to write a poem.</p>
+    <p>Symbolic systems took the opposite route long before. They represented meaning explicitly and manipulated it with rules [2, 3]. RWEP returns to that route with one organising idea: <em>a question is a request for a program</em>. Understanding the question means building the program, and answering means running it.</p>
+    <p>This paper presents the concept and an abstract model. The complete engine covers more kinds of language and reasoning, and its internals are outside the scope of this paper.</p>
+    <h2 id="weights-or-code"><span>2</span>Weights or code</h2>
+    <p>A neural model with parameters <i>θ</i> produces a reply <i>y</i> to a message <i>x</i> by choosing likely tokens in turn. RWEP composes four functions over the message and a world <i>W</i> of facts:</p>
+    <p class="equation"><span><i>y</i> = print(execute(wire(read(<i>x</i>, <i>W</i>)), <i>W</i>))</span><span>(1)</span></p>
+    <p>Two things follow from Equation 1. The cost of a reply depends on the steps the question needs, because no fixed set of weights is evaluated. The result of every inner function is also a readable value, so each stage can be checked separately.</p>
+    <footer>1</footer>
+  </section>
+
+  <section class="sheet">
+    <h2 id="cycle"><span>3</span>The cycle</h2>
+    <p>Listing 1 is Equation 1 written in Python. The listings in this paper are taken directly from the abstract model's source file.</p>
+    <figure><pre class="listing">{{listing answer}}</pre><figcaption><b>Listing 1.</b> The four stages.</figcaption></figure>
+    <h3 id="read"><span>3.1</span>Read</h3>
+    <p>Reading maps each word to a meaning with a role: a goal, an item, a change, an amount, a limit, a day or filler. The roles depend on the world, so adding an item to the world is enough to make its name readable.</p>
+    <figure><pre class="listing">{{listing read meaning_of}}</pre><figcaption><b>Listing 2.</b> Each word becomes a meaning.</figcaption></figure>
+    <p>The abstract model reads one word at a time and ignores filler. A practical system also needs phrases, corrections and context from earlier messages.</p>
+    <footer>2</footer>
+  </section>
+
+  <section class="sheet">
+    <h3 id="wire"><span>3.2</span>Wire</h3>
+    <p>Wiring turns meanings into steps. A step has a name, an operation and the names of the steps it depends on, so an ordered list of steps describes a directed acyclic graph.</p>
+    <figure><pre class="listing">{{listing Step wire}}</pre><figcaption><b>Listing 3.</b> Meanings that fit a known shape become a graph. Anything else becomes an empty program.</figcaption></figure>
+    <p>The conditions are strict on purpose. An amount with no change attached to it, as in "Can I afford 3 pizza?", is refused, because dropping the number would answer a different question.</p>
+    <figure><pre class="listing">{{listing wire_comparison}}</pre><figcaption><b>Listing 4.</b> The steps for a comparison.</figcaption></figure>
+    <footer>3</footer>
+  </section>
+
+  <section class="sheet">
+    <h3 id="execute"><span>3.3</span>Execute</h3>
+    <p>Steps run in order. Each one reads a fact, takes an amount from the question or combines earlier results. Numbers are exact fractions.</p>
+    <figure><pre class="listing">{{listing Unknown run_step}}</pre><figcaption><b>Listing 5.</b> A missing fact is a value of its own, and it carries its reason forward.</figcaption></figure>
+    <p>An unknown input makes the step unknown. The reason reaches the reply unchanged, so the system can name the fact it lacks.</p>
+    <h3 id="print"><span>3.4</span>Print</h3>
+    <p>Printing chooses a sentence from the final result. It cannot alter a value, because every value is fixed before printing begins.</p>
+    <figure><pre class="listing">{{listing print_reply}}</pre><figcaption><b>Listing 6.</b> The result decides the sentence.</figcaption></figure>
+    <footer>4</footer>
+  </section>
+
+  <section class="sheet">
+    <h2 id="examples"><span>4</span>Worked examples</h2>
+    <p>Table 1 shows replies from the abstract model. Its world has a budget of 20, a pizza at 12 and pasta at 9. A kettle arrives on Wednesday, and a toaster has no recorded delivery day.</p>
+    <figure class="table-figure"><figcaption><b>Table 1.</b> Questions, the number of steps wired, and the replies.</figcaption>{{reply-table}}</figure>
+    <p>The second question raises the budget for that reply only. The last one cannot be answered, so the reply names the missing fact.</p>
+    <h2 id="reply-time"><span>5</span>Reply time</h2>
+    <p>We timed the complete engine, not the abstract model, on an Apple M1 Pro laptop using only the CPU. Table 2 gives the median of three runs for each kind of message, after one warm-up run, in two worlds: a shop and a general one.</p>
+    <figure class="table-figure"><figcaption><b>Table 2.</b> Median reply time in milliseconds, December 2026.</figcaption>{{reply-times}}</figure>
+    <p>The median across all {{message-kinds}} values is about {{median-reply}} ms. Plans and paragraphs take longest because they need the most steps. The sample is small and uses our own examples. We have not timed a neural model on the same machine.</p>
+    <footer>5</footer>
+  </section>
+
+  <section class="sheet">
+    <h2 id="limits"><span>6</span>Limits</h2>
+    <p>Exact execution does not guarantee a right answer. If a message is read wrongly, the wrong program runs perfectly. The visible steps make this kind of error easier to find, but they do not prevent it.</p>
+    <p>Coverage is the main cost of the approach. RWEP answers within the topics and sentence shapes it has been taught. It is a poor tool for open-ended writing or broad general knowledge, where neural models are strong. Combining the two, as neurosymbolic research proposes [4], is a natural next step.</p>
+    <h2 id="conclusion"><span>7</span>Conclusion</h2>
+    <p>Writing a language model as code makes each reply a program that can be read, timed and corrected. For questions with exact answers, that gives quick replies on ordinary hardware and reasons that can be checked.</p>
+    <h2 id="availability"><span>8</span>Code availability</h2>
+    <p>The abstract model is available at <a href="{{repository}}">{{repository}}</a> under GPL-2.0-or-later. It is a single Python file with no dependencies. The complete engine is not part of this release.</p>
+    <h2 id="references">References</h2>
+    <ol class="references">
+      <li>A. Vaswani et al. Attention Is All You Need. <i>Advances in Neural Information Processing Systems 30</i>, 2017. <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></li>
+      <li>T. Winograd. Understanding Natural Language. <i>Cognitive Psychology</i> 3(1), 1–191, 1972.</li>
+      <li>A. Newell and H. A. Simon. Computer Science as Empirical Inquiry: Symbols and Search. <i>Communications of the ACM</i> 19(3), 113–126, 1976.</li>
+      <li>A. d'Avila Garcez and L. C. Lamb. Neurosymbolic AI: The 3rd Wave. 2020. <a href="https://arxiv.org/abs/2012.05876">arXiv:2012.05876</a></li>
+    </ol>
+    <h2 id="cite">Cite this paper</h2>
+    <pre class="listing"><code>@misc{monad-one/rwep,
+  title  = {RWEP: A Language Model Written as Code},
+  author = {Sengar, Abhishek},
+  year   = {2026},
+  url    = &#123;{{origin}}/site/paper/}
+}</code></pre>
+    <footer>6</footer>
+  </section>
+</article>

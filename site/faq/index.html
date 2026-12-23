@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWEP FAQ: Speed, GPUs, Accuracy and Licence</title>
+<meta name="description" content="Short answers about RWEP: what it stands for, whether it is an LLM, how fast it replies, whether it needs a GPU, what it can&#x27;t do, and how it is licensed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rwep2.github.io/site/faq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RWEP">
+<meta property="og:title" content="RWEP FAQ: Speed, GPUs, Accuracy and Licence">
+<meta property="og:description" content="Short answers about RWEP: what it stands for, whether it is an LLM, how fast it replies, whether it needs a GPU, what it can&#x27;t do, and how it is licensed.">
+<meta property="og:url" content="https://rwep2.github.io/site/faq/">
+<meta property="og:image" content="https://rwep2.github.io/site/media/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RWEP: a language model written as code, not weights. Read, Wire, Execute, Print.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#f4f7fd">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=ac92053f">
+<script src="/site/site.js?v=897490fb" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "@id": "https://rwep2.github.io/site/faq/#page", "url": "https://rwep2.github.io/site/faq/", "name": "RWEP FAQ: Speed, GPUs, Accuracy and Licence", "description": "Short answers about RWEP: what it stands for, whether it is an LLM, how fast it replies, whether it needs a GPU, what it can't do, and how it is licensed.", "inLanguage": "en", "dateModified": "2026-12", "isPartOf": {"@id": "https://rwep2.github.io/#website"}, "mainEntity": [{"@type": "Question", "name": "What does RWEP stand for?", "acceptedAnswer": {"@type": "Answer", "text": "RWEP stands for Read-Wire-Execute-Print. Those are the four stages every message goes through: read the words, wire them into a graph of steps, execute the steps, and print the result as a sentence."}}, {"@type": "Question", "name": "Is RWEP a large language model?", "acceptedAnswer": {"@type": "Answer", "text": "It does a similar job, taking plain language in and giving plain language back, but it is built differently. A large language model stores what it learned as billions of numeric weights. RWEP keeps its knowledge and reasoning as code and readable data, and covers a narrower range of topics."}}, {"@type": "Question", "name": "Does RWEP need a GPU?", "acceptedAnswer": {"@type": "Answer", "text": "No. RWEP runs on an ordinary CPU. There are no weights to load and no large matrix calculations to do for each word."}}, {"@type": "Question", "name": "How fast is RWEP?", "acceptedAnswer": {"@type": "Answer", "text": "In December 2026 we timed 16 kinds of message on an Apple M1 Pro laptop, using only the CPU. Median replies took between 7 and 92 milliseconds, and the middle of that range was about 11 milliseconds. Times on other machines will differ."}}, {"@type": "Question", "name": "Can RWEP give wrong answers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The steps it runs are calculated exactly, but it can misread a question and wire the wrong steps. Because the steps are visible, you can check what it understood. The abstract model also says so when a fact it needs is missing, and the full engine aims to do the same."}}, {"@type": "Question", "name": "What is RWEP not good at?", "acceptedAnswer": {"@type": "Answer", "text": "Open-ended writing, broad general knowledge and topics it has not been taught. A neural large language model is the better choice for those."}}, {"@type": "Question", "name": "Can RWEP and a large language model work together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in principle. RWEP could answer the questions that have an exact answer, such as prices, plans, rules and comparisons, and pass open-ended requests to a neural model."}}, {"@type": "Question", "name": "Is the full RWEP engine open source?", "acceptedAnswer": {"@type": "Answer", "text": "The abstract model is open source, and you can run it yourself. The full engine is not published here."}}, {"@type": "Question", "name": "What licence does the abstract code use?", "acceptedAnswer": {"@type": "Answer", "text": "The abstract model is licensed under GPL-2.0-or-later. You can use, study, change and share it. If you distribute a version, it must stay under the same licence and include its source."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RWEP", "item": "https://rwep2.github.io/"}, {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://rwep2.github.io/site/faq/"}]}]}</script>
+</head>
+<body class="page-guide">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="24" height="24">RWEP</a>
+    <a data-nav href="/site/how-it-works/">How it works</a>
+    <a data-nav href="/site/rwep-vs-llm/" class="nav-secondary">vs LLMs</a>
+    <a data-nav href="/site/paper/">Paper</a>
+    <a data-nav aria-current="page" href="/site/faq/" class="nav-secondary">FAQ</a>
+    <a data-nav href="/site/resources/" class="nav-secondary">Resources</a>
+    <a class="nav-repository" href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+    <a data-nav href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+  </nav>
+</header>
+<main id="main">
+<header class="page-head">
+  <h1>Questions about RWEP</h1>
+  <p>What it is, how fast it is, where it falls short and how you can use it.</p>
+</header>
+<div class="wide">
+  <h2 class="visually-hidden">All questions</h2>
+  <div class="faq-list"><section><h3>What does RWEP stand for?</h3><p>RWEP stands for Read-Wire-Execute-Print. Those are the four stages every message goes through: read the words, wire them into a graph of steps, execute the steps, and print the result as a sentence.</p></section><section><h3>Is RWEP a large language model?</h3><p>It does a similar job, taking plain language in and giving plain language back, but it is built differently. A large language model stores what it learned as billions of numeric weights. RWEP keeps its knowledge and reasoning as code and readable data, and covers a narrower range of topics.</p></section><section><h3>Does RWEP need a GPU?</h3><p>No. RWEP runs on an ordinary CPU. There are no weights to load and no large matrix calculations to do for each word.</p></section><section><h3>How fast is RWEP?</h3><p>In December 2026 we timed 16 kinds of message on an Apple M1 Pro laptop, using only the CPU. Median replies took between 7 and 92 milliseconds, and the middle of that range was about 11 milliseconds. Times on other machines will differ.</p></section><section><h3>Can RWEP give wrong answers?</h3><p>Yes. The steps it runs are calculated exactly, but it can misread a question and wire the wrong steps. Because the steps are visible, you can check what it understood. The abstract model also says so when a fact it needs is missing, and the full engine aims to do the same.</p></section><section><h3>What is RWEP not good at?</h3><p>Open-ended writing, broad general knowledge and topics it has not been taught. A neural large language model is the better choice for those.</p></section><section><h3>Can RWEP and a large language model work together?</h3><p>Yes, in principle. RWEP could answer the questions that have an exact answer, such as prices, plans, rules and comparisons, and pass open-ended requests to a neural model.</p></section><section><h3>Is the full RWEP engine open source?</h3><p>The abstract model is open source, and you can run it yourself. The full engine is not published here.</p></section><section><h3>What licence does the abstract code use?</h3><p>The abstract model is licensed under GPL-2.0-or-later. You can use, study, change and share it. If you distribute a version, it must stay under the same licence and include its source.</p></section></div>
+  <p class="note">Still curious? <a href="/site/how-it-works/">Follow a question through RWEP</a> or <a href="https://github.com/RWEP2/RWEP2.github.io/issues">ask on GitHub</a>.</p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p><b>RWEP</b> Read-Wire-Execute-Print. A language model written as code.</p>
+      <a href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/site/how-it-works/">How it works</a>
+      <a href="/site/rwep-vs-llm/">RWEP vs LLMs</a>
+      <a href="/site/paper/">Paper</a>
+      <a href="/site/paper/rwep-paper.pdf">Paper (PDF)</a>
+      <a href="/site/faq/">FAQ</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="copyright">© 2026 Abhishek Sengar</p>
+    <span class="stage-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<section class="hero" aria-labelledby="hero-title">
+  {{hero-artwork}}
+  <div class="hero-copy">
+    <h1 id="hero-title"><span class="wordmark">RWEP</span> <span class="tagline">A language model written as code, not weights</span></h1>
+    <p>Ask a question in plain words. RWEP turns it into a small program, runs it and tells you the result, usually in milliseconds and without a GPU.</p>
+    <div class="actions">
+      <a class="button button-primary" href="/site/paper/">Read the paper</a>
+      <a class="button" href="#try">See it answer</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>What is RWEP?</h2>
+  <p>RWEP stands for <b>Read-Wire-Execute-Print</b>. A large language model multiplies its way through billions of stored weights to choose each next word. RWEP keeps what it knows as code and readable facts, so answering means <b>running a few steps, not calculating heavy weights</b>.</p>
+</section>
+
+<section class="band" aria-labelledby="cycle-title">
+  <div class="wide">
+    <h2 id="cycle-title">One question, four stages</h2>
+    <figure class="cycle">
+      <div class="cycle-outside">
+        <p class="cycle-card"><b>Your question</b><span>plain language</span></p>
+        <p class="cycle-card"><b>Reply</b><span>and the steps behind it</span></p>
+      </div>
+      <div class="cycle-engine">
+        <p class="cycle-name">RWEP engine</p>
+        <ol class="cycle-stages">
+          <li class="tone-read"><i>1</i><b>Read</b><span>Give each word a meaning</span></li>
+          <li class="tone-wire"><i>2</i><b>Wire</b><span>Connect meanings into steps</span></li>
+          <li class="tone-execute"><i>3</i><b>Execute</b><span>Run every step exactly</span></li>
+          <li class="tone-print"><i>4</i><b>Print</b><span>Say the result in words</span></li>
+        </ol>
+        <p class="cycle-world"><b>World</b><span>Facts and rules stored as readable data. Reading and executing both use it, and you can edit it without training.</span></p>
+      </div>
+      <figcaption><b>Fig. 1.</b> A question enters on one side and a reply leaves on the other. Between them is a program built for that question. <a href="/site/how-it-works/">Follow one question through each stage</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wide" id="try" aria-labelledby="try-title">
+  <h2 id="try-title">Watch the abstract model answer</h2>
+  <p class="lead">Pick a question. The shop knows a budget of 20, a pizza at 12 and pasta at 9. It also sells kitchen goods: it expects the kettle on Wednesday, but has no delivery day for the toaster.</p>
+  {{demo}}
+  <p class="note">These traces come from running the <a href="/site/paper/#read">published abstract model</a>. It is a small teaching version, not the full engine.</p>
+</section>
+
+<section class="wide" aria-labelledby="benefits-title">
+  <h2 id="benefits-title">What you gain when the model is code</h2>
+  <ol class="ruled">
+    <li class="tone-read">
+      <h3>Fast replies</h3>
+      <p>Only the steps a question needs are run. Across {{message-kinds}} kinds of message, the full engine's median reply took {{fastest-reply}} to {{slowest-reply}} ms on a laptop CPU.</p>
+    </li>
+    <li class="tone-wire">
+      <h3>Ordinary hardware</h3>
+      <p>There is no weight file to download or hold in memory, and no GPU to rent. The questions and the data can stay on your own machine.</p>
+    </li>
+    <li class="tone-execute">
+      <h3>Exact arithmetic</h3>
+      <p>Totals, limits and comparisons are calculated, not predicted. The same question over the same facts takes the same steps.</p>
+    </li>
+    <li class="tone-print">
+      <h3>Reasons you can check</h3>
+      <p>Every reply has a list of steps behind it. If the reply looks wrong, you can see which step to question.</p>
+    </li>
+    <li class="tone-read">
+      <h3>Edits without retraining</h3>
+      <p>Change a fact and the next reply uses it. What-if questions run on the side and leave your real facts alone.</p>
+    </li>
+  </ol>
+  <dl class="facts">
+    <div><dt>Middle reply time</dt><dd>about {{median-reply}} ms</dd></div>
+    <div><dt>Hardware used</dt><dd>Laptop CPU</dd></div>
+    <div><dt>Model weights</dt><dd>None</dd></div>
+    <div class="facts-note"><dt class="visually-hidden">How this was measured</dt><dd>Full engine, Apple M1 Pro, December 2026. The middle value is the median across {{message-kinds}} kinds of message. <a href="/site/paper/#reply-time">See every timing</a>.</dd></div>
+  </dl>
+</section>
+
+<section class="band" aria-labelledby="paper-title">
+  <div class="wide paper-teaser">
+    <div>
+      <h2 id="paper-title">Read the paper, run the code</h2>
+      <p class="lead">The paper explains the idea with short listings from an abstract model. The model is one Python file with no dependencies, licensed under GPL-2.0-or-later.</p>
+      <pre class="command"><code>python3 abstract/rwep_abstract.py "Can I afford the pizza?"
+<span class="code-string">Yes, with 8 left.</span></code></pre>
+      <div class="actions">
+        <a class="button button-primary" href="/site/paper/">Open the paper</a>
+        <a class="button" href="{{repository}}">View on GitHub</a>
+      </div>
+    </div>
+    <a class="mini-sheet" href="/site/paper/" aria-label="Open the RWEP paper">
+      <span class="mini-title">RWEP: A Language Model Written as Code</span>
+      <span class="mini-author">Abhishek Sengar</span>
+      <span class="mini-heading">Abstract</span>
+      <span class="mini-text">Large language models store what they have learned as numeric weights and compute with all of them to produce each word. We describe a different arrangement, in which a language system is written as code.</span>
+      <span class="mini-code">{{listing answer}}</span>
+    </a>
+  </div>
+</section>
+
+<section class="wide" aria-labelledby="questions-title">
+  <h2 id="questions-title">Common questions</h2>
+  {{faq-highlights}}
+  <p class="note"><a href="/site/faq/">Read all the questions</a> or <a href="/site/rwep-vs-llm/">compare RWEP with large language models</a>.</p>
+</section>

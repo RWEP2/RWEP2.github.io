@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWEP vs Large Language Models: Code or Weights?</title>
+<meta name="description" content="Compare RWEP with a neural large language model on speed, hardware, arithmetic, explanations and range, and see when each one is the right choice.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rwep2.github.io/site/rwep-vs-llm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RWEP">
+<meta property="og:title" content="RWEP vs Large Language Models: Code or Weights?">
+<meta property="og:description" content="Compare RWEP with a neural large language model on speed, hardware, arithmetic, explanations and range, and see when each one is the right choice.">
+<meta property="og:url" content="https://rwep2.github.io/site/rwep-vs-llm/">
+<meta property="og:image" content="https://rwep2.github.io/site/media/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RWEP: a language model written as code, not weights. Read, Wire, Execute, Print.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#f4f7fd">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=ac92053f">
+<script src="/site/site.js?v=897490fb" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://rwep2.github.io/site/rwep-vs-llm/#page", "url": "https://rwep2.github.io/site/rwep-vs-llm/", "name": "RWEP vs Large Language Models: Code or Weights?", "description": "Compare RWEP with a neural large language model on speed, hardware, arithmetic, explanations and range, and see when each one is the right choice.", "inLanguage": "en", "dateModified": "2026-12", "isPartOf": {"@id": "https://rwep2.github.io/#website"}, "headline": "RWEP vs large language models: code or weights?", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://rwep2.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12", "image": "https://rwep2.github.io/site/media/social-card.png", "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RWEP", "item": "https://rwep2.github.io/"}, {"@type": "ListItem", "position": 2, "name": "RWEP vs LLMs", "item": "https://rwep2.github.io/site/rwep-vs-llm/"}]}]}</script>
+</head>
+<body class="page-guide">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="24" height="24">RWEP</a>
+    <a data-nav href="/site/how-it-works/">How it works</a>
+    <a data-nav aria-current="page" href="/site/rwep-vs-llm/" class="nav-secondary">vs LLMs</a>
+    <a data-nav href="/site/paper/">Paper</a>
+    <a data-nav href="/site/faq/" class="nav-secondary">FAQ</a>
+    <a data-nav href="/site/resources/" class="nav-secondary">Resources</a>
+    <a class="nav-repository" href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+    <a data-nav href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+  </nav>
+</header>
+<main id="main">
+<header class="page-head">
+  <h1>RWEP vs large language models</h1>
+  <p>Both take plain language in and give plain language back. The difference is where the thinking is kept: in code you can read, or in weights you can't.</p>
+</header>
+<div class="wide">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of RWEP and large language models">
+  <table class="comparison">
+    <thead><tr><td></td><th scope="col">RWEP</th><th scope="col">Neural large language model</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">What it learned is kept as</th><td>Code, rules and readable facts</td><td>Millions to trillions of numeric weights</td></tr>
+      <tr><th scope="row">How it answers</th><td>Builds a small program and runs it once</td><td>Predicts the reply one token at a time</td></tr>
+      <tr><th scope="row">Work per question</th><td>Only the steps that question needs</td><td>A pass through the network for each token</td></tr>
+      <tr><th scope="row">Usual hardware</th><td>An ordinary CPU</td><td>A GPU or similar accelerator for larger models</td></tr>
+      <tr><th scope="row">Arithmetic</th><td>Calculated exactly</td><td>Predicted, unless it calls a tool</td></tr>
+      <tr><th scope="row">Explanation</th><td>The steps that produced the reply</td><td>Text that may not match the internal computation</td></tr>
+      <tr><th scope="row">Changing a fact</th><td>Edit the fact</td><td>Retrain, fine-tune or add it to the prompt</td></tr>
+      <tr><th scope="row">Range of topics</th><td>Narrow: what it has been taught</td><td>Very broad</td></tr>
+      <tr><th scope="row">Open-ended writing</th><td>Weak</td><td>Strong</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="choices">
+    <section class="tone-wire"><h2>Choose RWEP when</h2>
+      <ul>
+        <li>the answer can be worked out from facts and rules</li>
+        <li>a reply has to be quick on modest hardware</li>
+        <li>someone will ask "how did you get that?"</li>
+        <li>prices, stock or policies change often</li>
+      </ul></section>
+    <section class="tone-read"><h2>Choose a neural LLM when</h2>
+      <ul>
+        <li>you want drafts, summaries or creative writing</li>
+        <li>questions could be about almost anything</li>
+        <li>the input is long, messy or in many languages</li>
+        <li>a good approximate answer is enough</li>
+      </ul></section>
+  </div>
+</div>
+<section class="band">
+  <div class="wide prose">
+    <h2>Why running code is quicker than calculating weights</h2>
+    <p>A neural model does roughly the same amount of arithmetic for every token it writes, whether the question is easy or hard. A larger model means more arithmetic each time.</p>
+    <p>RWEP's work grows with the question instead. Checking a budget needs a few look-ups, an addition and a subtraction. In our timings the full engine replied in 7 to 92 ms on a laptop CPU. We haven't published a side-by-side benchmark against a neural model, so treat this as RWEP's own speed and not a ratio.</p>
+    <h2>Can you use both?</h2>
+    <p>Yes, in principle. Exact questions can go to RWEP and open-ended ones to a neural model. A question that RWEP can't wire into steps is a natural one to pass on.</p>
+    <p><a href="/site/how-it-works/">See how RWEP answers a question</a> or <a href="/site/paper/">read the paper</a>.</p>
+  </div>
+</section>
+<section class="wide" aria-labelledby="official-links">
+  <h2 id="official-links">Official documentation and further reading</h2>
+  <ul class="resource-links"><li><a href="https://developers.google.com/machine-learning/crash-course/llm" rel="noopener external">Introduction to Large Language Models</a><span class="resource-host">developers.google.com</span><p>A short lesson from Google&#x27;s Machine Learning Crash Course.</p></li><li><a href="https://developers.openai.com/api/docs" rel="noopener external">OpenAI API documentation</a><span class="resource-host">developers.openai.com</span><p>Guides and reference for building with OpenAI models.</p></li><li><a href="https://platform.claude.com/docs/en/home" rel="noopener external">Claude documentation</a><span class="resource-host">platform.claude.com</span><p>Anthropic&#x27;s guides to Claude models, prompting, tools and the API.</p></li><li><a href="https://aistudio.google.com/docs" rel="noopener external">Gemini API documentation</a><span class="resource-host">aistudio.google.com</span><p>Google&#x27;s guides for the Gemini models and API.</p></li><li><a href="https://docs.ollama.com/" rel="noopener external">Ollama documentation</a><span class="resource-host">docs.ollama.com</span><p>Download a model and chat with it from the command line.</p></li><li><a href="https://arxiv.org/abs/2305.04388" rel="noopener external">Language Models Don&#x27;t Always Say What They Think</a><span class="resource-host">arxiv.org</span><p>Evidence that a model&#x27;s written explanation can differ from its real reasons.</p></li></ul>
+  <p class="note"><a href="/site/resources/">See all language model resources</a>.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p><b>RWEP</b> Read-Wire-Execute-Print. A language model written as code.</p>
+      <a href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/site/how-it-works/">How it works</a>
+      <a href="/site/rwep-vs-llm/">RWEP vs LLMs</a>
+      <a href="/site/paper/">Paper</a>
+      <a href="/site/paper/rwep-paper.pdf">Paper (PDF)</a>
+      <a href="/site/faq/">FAQ</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="copyright">© 2026 Abhishek Sengar</p>
+    <span class="stage-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
+</body>
+</html>

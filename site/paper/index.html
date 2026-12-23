@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RWEP Paper: Read-Wire-Execute-Print Language Model</title>
+<meta name="description" content="The RWEP paper: an abstract, runnable model of a language system that answers by building and executing a small program. Read it online or as a PDF.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rwep2.github.io/site/paper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RWEP">
+<meta property="og:title" content="RWEP Paper: Read-Wire-Execute-Print Language Model">
+<meta property="og:description" content="The RWEP paper: an abstract, runnable model of a language system that answers by building and executing a small program. Read it online or as a PDF.">
+<meta property="og:url" content="https://rwep2.github.io/site/paper/">
+<meta property="og:image" content="https://rwep2.github.io/site/media/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RWEP: a language model written as code, not weights. Read, Wire, Execute, Print.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="RWEP: A Language Model Written as Code">
+<meta name="citation_author" content="Abhishek Sengar">
+<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_pdf_url" content="https://rwep2.github.io/site/paper/rwep-paper.pdf">
+<meta name="citation_language" content="en">
+<meta name="theme-color" content="#f4f7fd">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=ac92053f">
+<script src="/site/site.js?v=897490fb" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "@id": "https://rwep2.github.io/site/paper/#page", "url": "https://rwep2.github.io/site/paper/", "name": "RWEP Paper: Read-Wire-Execute-Print Language Model", "description": "The RWEP paper: an abstract, runnable model of a language system that answers by building and executing a small program. Read it online or as a PDF.", "inLanguage": "en", "dateModified": "2026-12", "isPartOf": {"@id": "https://rwep2.github.io/#website"}, "headline": "RWEP: A Language Model Written as Code", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://rwep2.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12", "image": "https://rwep2.github.io/site/media/social-card.png", "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RWEP", "item": "https://rwep2.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Paper", "item": "https://rwep2.github.io/site/paper/"}]}]}</script>
+</head>
+<body class="page-paper">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="24" height="24">RWEP</a>
+    <a data-nav href="/site/how-it-works/">How it works</a>
+    <a data-nav href="/site/rwep-vs-llm/" class="nav-secondary">vs LLMs</a>
+    <a data-nav aria-current="page" href="/site/paper/">Paper</a>
+    <a data-nav href="/site/faq/" class="nav-secondary">FAQ</a>
+    <a data-nav href="/site/resources/" class="nav-secondary">Resources</a>
+    <a class="nav-repository" href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+    <a data-nav href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="paper-toolbar">
+  <p>Preprint, December 2026</p>
+  <div class="actions"><a class="button button-primary" href="/site/paper/rwep-paper.pdf">Download PDF</a><a class="button" href="#cite">Cite</a></div>
+</div>
+<article class="paper">
+  <section class="sheet">
+    <header class="paper-title">
+      <h1>RWEP: A Language Model Written as Code</h1>
+      <p>Abhishek Sengar</p>
+      <p class="paper-date">December 2026</p>
+    </header>
+    <div class="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Large language models store what they have learned as numeric weights and compute with all of them to produce each word. We describe a different arrangement, in which a language system is written as code. RWEP answers a message in four stages: it <em>reads</em> each word into a meaning, <em>wires</em> the meanings into a graph of steps, <em>executes</em> the steps over stored facts, and <em>prints</em> the result as a sentence. The reply comes from a short program that can be inspected. We present an abstract model of this cycle, small enough to read in one sitting, and report reply times of 7 to 92 ms on a laptop CPU for the complete engine. The approach trades breadth for speed, exact calculation and a visible chain of reasons.</p>
+    </div>
+    <h2 id="introduction"><span>1</span>Introduction</h2>
+    <p>Many everyday questions have an exact answer. Whether two items fit a budget depends on two prices, a sum and a comparison. A neural language model [1] can answer such a question, but it does so by predicting words, using the same large computation it would use to write a poem.</p>
+    <p>Symbolic systems took the opposite route long before. They represented meaning explicitly and manipulated it with rules [2, 3]. RWEP returns to that route with one organising idea: <em>a question is a request for a program</em>. Understanding the question means building the program, and answering means running it.</p>
+    <p>This paper presents the concept and an abstract model. The complete engine covers more kinds of language and reasoning, and its internals are outside the scope of this paper.</p>
+    <h2 id="weights-or-code"><span>2</span>Weights or code</h2>
+    <p>A neural model with parameters <i>θ</i> produces a reply <i>y</i> to a message <i>x</i> by choosing likely tokens in turn. RWEP composes four functions over the message and a world <i>W</i> of facts:</p>
+    <p class="equation"><span><i>y</i> = print(execute(wire(read(<i>x</i>, <i>W</i>)), <i>W</i>))</span><span>(1)</span></p>
+    <p>Two things follow from Equation 1. The cost of a reply depends on the steps the question needs, because no fixed set of weights is evaluated. The result of every inner function is also a readable value, so each stage can be checked separately.</p>
+    <footer>1</footer>
+  </section>
+
+  <section class="sheet">
+    <h2 id="cycle"><span>3</span>The cycle</h2>
+    <p>Listing 1 is Equation 1 written in Python. The listings in this paper are taken directly from the abstract model's source file.</p>
+    <figure><pre class="listing"><code><span class="code-keyword">def</span> answer(message: str, world: World) -&gt; str:
+    meanings = read(message, world)
+    steps = wire(meanings)
+    results = execute(steps, world)
+    <span class="code-keyword">return</span> print_reply(steps, results)</code></pre><figcaption><b>Listing 1.</b> The four stages.</figcaption></figure>
+    <h3 id="read"><span>3.1</span>Read</h3>
+    <p>Reading maps each word to a meaning with a role: a goal, an item, a change, an amount, a limit, a day or filler. The roles depend on the world, so adding an item to the world is enough to make its name readable.</p>
+    <figure><pre class="listing"><code><span class="code-keyword">def</span> read(message: str, world: World) -&gt; tuple[Meaning, ...]:
+    words = message.lower().replace(<span class="code-string">&quot;,&quot;</span>, <span class="code-string">&quot; &quot;</span>).replace(<span class="code-string">&quot;?&quot;</span>, <span class="code-string">&quot; &quot;</span>).split()
+    <span class="code-keyword">return</span> tuple(meaning_of(word, world) <span class="code-keyword">for</span> word <span class="code-keyword">in</span> words)
+
+<span class="code-keyword">def</span> meaning_of(word: str, world: World) -&gt; Meaning:
+    <span class="code-keyword">if</span> word <span class="code-keyword">in</span> GOALS:
+        <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;goal&quot;</span>, GOALS[word])
+    <span class="code-keyword">if</span> word <span class="code-keyword">in</span> CHANGES:
+        <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;change&quot;</span>, CHANGES[word])
+    <span class="code-keyword">if</span> word <span class="code-keyword">in</span> world.items:
+        <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;item&quot;</span>, word)
+    <span class="code-keyword">if</span> word <span class="code-keyword">in</span> LIMITS:
+        <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;limit&quot;</span>, word)
+    <span class="code-keyword">if</span> word <span class="code-keyword">in</span> DAYS:
+        <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;day&quot;</span>, word)
+    <span class="code-keyword">if</span> word.isdecimal():
+        <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;amount&quot;</span>, word)
+    <span class="code-keyword">return</span> Meaning(word, <span class="code-string">&quot;filler&quot;</span>)</code></pre><figcaption><b>Listing 2.</b> Each word becomes a meaning.</figcaption></figure>
+    <p>The abstract model reads one word at a time and ignores filler. A practical system also needs phrases, corrections and context from earlier messages.</p>
+    <footer>2</footer>
+  </section>
+
+  <section class="sheet">
+    <h3 id="wire"><span>3.2</span>Wire</h3>
+    <p>Wiring turns meanings into steps. A step has a name, an operation and the names of the steps it depends on, so an ordered list of steps describes a directed acyclic graph.</p>
+    <figure><pre class="listing"><code>@dataclass(frozen=<span class="code-keyword">True</span>)
+<span class="code-keyword">class</span> Step:
+    name: str
+    operation: str
+    inputs: tuple[str, ...] = ()
+
+<span class="code-keyword">def</span> wire(meanings: tuple[Meaning, ...]) -&gt; tuple[Step, ...]:
+    goals = values_with_role(meanings, <span class="code-string">&quot;goal&quot;</span>)
+    items = values_with_role(meanings, <span class="code-string">&quot;item&quot;</span>)
+    changes = values_with_role(meanings, <span class="code-string">&quot;change&quot;</span>)
+    amounts = values_with_role(meanings, <span class="code-string">&quot;amount&quot;</span>)
+    limits = values_with_role(meanings, <span class="code-string">&quot;limit&quot;</span>)
+    days = values_with_role(meanings, <span class="code-string">&quot;day&quot;</span>)
+    has_one_deadline = len(items) == len(limits) == len(days) == <span class="code-number">1</span>
+    <span class="code-keyword">if</span> goals == (<span class="code-string">&quot;arrive&quot;</span>,) <span class="code-keyword">and</span> has_one_deadline <span class="code-keyword">and</span> <span class="code-keyword">not</span> changes + amounts:
+        <span class="code-keyword">return</span> wire_arrival(items[<span class="code-number">0</span>], days)
+    <span class="code-keyword">if</span> limits <span class="code-keyword">or</span> days:
+        <span class="code-keyword">return</span> ()
+    prices = tuple(Step(<span class="code-string">f&quot;</span><span class="code-string">price of </span>{item}<span class="code-string">&quot;</span>, <span class="code-string">&quot;look up&quot;</span>) <span class="code-keyword">for</span> item <span class="code-keyword">in</span> items)
+    <span class="code-keyword">if</span> goals == (<span class="code-string">&quot;afford&quot;</span>,) <span class="code-keyword">and</span> items <span class="code-keyword">and</span> len(changes) == len(amounts) &lt;= <span class="code-number">1</span>:
+        <span class="code-keyword">return</span> prices + wire_affordability(prices, amounts)
+    <span class="code-keyword">if</span> goals == (<span class="code-string">&quot;compare&quot;</span>,) <span class="code-keyword">and</span> len(items) == <span class="code-number">2</span> <span class="code-keyword">and</span> <span class="code-keyword">not</span> changes + amounts:
+        <span class="code-keyword">return</span> prices + wire_comparison(prices)
+    <span class="code-keyword">return</span> ()</code></pre><figcaption><b>Listing 3.</b> Meanings that fit a known shape become a graph. Anything else becomes an empty program.</figcaption></figure>
+    <p>The conditions are strict on purpose. An amount with no change attached to it, as in "Can I afford 3 pizza?", is refused, because dropping the number would answer a different question.</p>
+    <figure><pre class="listing"><code><span class="code-keyword">def</span> wire_comparison(prices: tuple[Step, ...]) -&gt; tuple[Step, ...]:
+    <span class="code-keyword">return</span> (
+        Step(<span class="code-string">&quot;lowest&quot;</span>, <span class="code-string">&quot;smallest&quot;</span>, names_of(prices)),
+        Step(<span class="code-string">&quot;highest&quot;</span>, <span class="code-string">&quot;largest&quot;</span>, names_of(prices)),
+        Step(<span class="code-string">&quot;difference&quot;</span>, <span class="code-string">&quot;subtract&quot;</span>, (<span class="code-string">&quot;highest&quot;</span>, <span class="code-string">&quot;lowest&quot;</span>)),
+    )</code></pre><figcaption><b>Listing 4.</b> The steps for a comparison.</figcaption></figure>
+    <footer>3</footer>
+  </section>
+
+  <section class="sheet">
+    <h3 id="execute"><span>3.3</span>Execute</h3>
+    <p>Steps run in order. Each one reads a fact, takes an amount from the question or combines earlier results. Numbers are exact fractions.</p>
+    <figure><pre class="listing"><code>@dataclass(frozen=<span class="code-keyword">True</span>)
+<span class="code-keyword">class</span> Unknown:
+    reason: str
+
+<span class="code-keyword">def</span> run_step(step: Step, results: Results, world: World) -&gt; Result:
+    <span class="code-keyword">if</span> step.operation == <span class="code-string">&quot;look up&quot;</span>:
+        <span class="code-keyword">return</span> world.facts.get(step.name, Unknown(<span class="code-string">f&quot;</span><span class="code-string">no </span>{step.name}<span class="code-string"> is recorded</span><span class="code-string">&quot;</span>))
+    <span class="code-keyword">if</span> step.operation == <span class="code-string">&quot;amount&quot;</span>:
+        <span class="code-keyword">return</span> Fraction(step.inputs[<span class="code-number">0</span>])
+    <span class="code-keyword">if</span> step.operation == <span class="code-string">&quot;day&quot;</span>:
+        <span class="code-keyword">return</span> Fraction(DAYS[step.inputs[<span class="code-number">0</span>]])
+    inputs = [results[name] <span class="code-keyword">for</span> name <span class="code-keyword">in</span> step.inputs]
+    <span class="code-keyword">for</span> value <span class="code-keyword">in</span> inputs:
+        <span class="code-keyword">if</span> isinstance(value, Unknown):
+            <span class="code-keyword">return</span> value
+    <span class="code-keyword">return</span> OPERATIONS[step.operation](inputs)</code></pre><figcaption><b>Listing 5.</b> A missing fact is a value of its own, and it carries its reason forward.</figcaption></figure>
+    <p>An unknown input makes the step unknown. The reason reaches the reply unchanged, so the system can name the fact it lacks.</p>
+    <h3 id="print"><span>3.4</span>Print</h3>
+    <p>Printing chooses a sentence from the final result. It cannot alter a value, because every value is fixed before printing begins.</p>
+    <figure><pre class="listing"><code><span class="code-keyword">def</span> print_reply(steps: tuple[Step, ...], results: Results) -&gt; str:
+    <span class="code-keyword">if</span> <span class="code-keyword">not</span> steps:
+        <span class="code-keyword">return</span> <span class="code-string">&quot;I can&#x27;t read that question yet.&quot;</span>
+    outcome = results[steps[-<span class="code-number">1</span>].name]
+    <span class="code-keyword">if</span> isinstance(outcome, Unknown):
+        <span class="code-keyword">return</span> <span class="code-string">f&quot;</span><span class="code-string">I don&#x27;t know: </span>{outcome.reason}<span class="code-string">.</span><span class="code-string">&quot;</span>
+    <span class="code-keyword">if</span> steps[-<span class="code-number">1</span>].name == <span class="code-string">&quot;difference&quot;</span>:
+        <span class="code-keyword">return</span> print_comparison(outcome, results)
+    <span class="code-keyword">if</span> steps[-<span class="code-number">1</span>].name == <span class="code-string">&quot;days to spare&quot;</span>:
+        <span class="code-keyword">return</span> print_arrival(outcome)
+    <span class="code-keyword">return</span> print_affordability(outcome, results)</code></pre><figcaption><b>Listing 6.</b> The result decides the sentence.</figcaption></figure>
+    <footer>4</footer>
+  </section>
+
+  <section class="sheet">
+    <h2 id="examples"><span>4</span>Worked examples</h2>
+    <p>Table 1 shows replies from the abstract model. Its world has a budget of 20, a pizza at 12 and pasta at 9. A kettle arrives on Wednesday, and a toaster has no recorded delivery day.</p>
+    <figure class="table-figure"><figcaption><b>Table 1.</b> Questions, the number of steps wired, and the replies.</figcaption><table><thead><tr><th scope="col">Question</th><th scope="col">Steps</th><th scope="col">Reply</th></tr></thead><tbody><tr><td>Can I afford the pizza and the pasta?</td><td>5</td><td>No, you are 1 short.</td></tr><tr><td>If I add 5, can I afford the pizza and the pasta?</td><td>7</td><td>With 5 more: Yes, with 4 left.</td></tr><tr><td>Which is cheaper, the pizza or the pasta?</td><td>5</td><td>The pasta is cheaper, by 3.</td></tr><tr><td>Will the toaster arrive before Friday?</td><td>3</td><td>I don&#x27;t know: no delivery day for toaster is recorded.</td></tr></tbody></table></figure>
+    <p>The second question raises the budget for that reply only. The last one cannot be answered, so the reply names the missing fact.</p>
+    <h2 id="reply-time"><span>5</span>Reply time</h2>
+    <p>We timed the complete engine, not the abstract model, on an Apple M1 Pro laptop using only the CPU. Table 2 gives the median of three runs for each kind of message, after one warm-up run, in two worlds: a shop and a general one.</p>
+    <figure class="table-figure"><figcaption><b>Table 2.</b> Median reply time in milliseconds, December 2026.</figcaption><table class="numeric"><thead><tr><th scope="col">Kind of message</th><th scope="col">Shop (ms)</th><th scope="col">General (ms)</th></tr></thead><tbody><tr><th scope="row">Small talk</th><td>7.1</td><td>6.6</td></tr><tr><th scope="row">A knowledge question</th><td>7.2</td><td>7.9</td></tr><tr><th scope="row">A count</th><td>11.6</td><td>9.6</td></tr><tr><th scope="row">A filtered list</th><td>13.7</td><td>10.4</td></tr><tr><th scope="row">A comparison</th><td>13.9</td><td>14.4</td></tr><tr><th scope="row">A change to a plan</th><td>10.3</td><td>32.3</td></tr><tr><th scope="row">A plan for a goal</th><td>11.1</td><td>92.0</td></tr><tr><th scope="row">A paragraph of questions</th><td>47.7</td><td>84.0</td></tr></tbody></table></figure>
+    <p>The median across all 16 values is about 11 ms. Plans and paragraphs take longest because they need the most steps. The sample is small and uses our own examples. We have not timed a neural model on the same machine.</p>
+    <footer>5</footer>
+  </section>
+
+  <section class="sheet">
+    <h2 id="limits"><span>6</span>Limits</h2>
+    <p>Exact execution does not guarantee a right answer. If a message is read wrongly, the wrong program runs perfectly. The visible steps make this kind of error easier to find, but they do not prevent it.</p>
+    <p>Coverage is the main cost of the approach. RWEP answers within the topics and sentence shapes it has been taught. It is a poor tool for open-ended writing or broad general knowledge, where neural models are strong. Combining the two, as neurosymbolic research proposes [4], is a natural next step.</p>
+    <h2 id="conclusion"><span>7</span>Conclusion</h2>
+    <p>Writing a language model as code makes each reply a program that can be read, timed and corrected. For questions with exact answers, that gives quick replies on ordinary hardware and reasons that can be checked.</p>
+    <h2 id="availability"><span>8</span>Code availability</h2>
+    <p>The abstract model is available at <a href="https://github.com/RWEP2/RWEP2.github.io">https://github.com/RWEP2/RWEP2.github.io</a> under GPL-2.0-or-later. It is a single Python file with no dependencies. The complete engine is not part of this release.</p>
+    <h2 id="references">References</h2>
+    <ol class="references">
+      <li>A. Vaswani et al. Attention Is All You Need. <i>Advances in Neural Information Processing Systems 30</i>, 2017. <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></li>
+      <li>T. Winograd. Understanding Natural Language. <i>Cognitive Psychology</i> 3(1), 1–191, 1972.</li>
+      <li>A. Newell and H. A. Simon. Computer Science as Empirical Inquiry: Symbols and Search. <i>Communications of the ACM</i> 19(3), 113–126, 1976.</li>
+      <li>A. d'Avila Garcez and L. C. Lamb. Neurosymbolic AI: The 3rd Wave. 2020. <a href="https://arxiv.org/abs/2012.05876">arXiv:2012.05876</a></li>
+    </ol>
+    <h2 id="cite">Cite this paper</h2>
+    <pre class="listing"><code>@misc{monad-one/rwep,
+  title  = {RWEP: A Language Model Written as Code},
+  author = {Sengar, Abhishek},
+  year   = {2026},
+  url    = &#123;https://rwep2.github.io/site/paper/}
+}</code></pre>
+    <footer>6</footer>
+  </section>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <p><b>RWEP</b> Read-Wire-Execute-Print. A language model written as code.</p>
+      <a href="/site/about/" class="about-cta"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg>About</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/site/how-it-works/">How it works</a>
+      <a href="/site/rwep-vs-llm/">RWEP vs LLMs</a>
+      <a href="/site/paper/">Paper</a>
+      <a href="/site/paper/rwep-paper.pdf">Paper (PDF)</a>
+      <a href="/site/faq/">FAQ</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="https://github.com/RWEP2/RWEP2.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="copyright">© 2026 Abhishek Sengar</p>
+    <span class="stage-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+</footer>
+</body>
+</html>

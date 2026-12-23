@@ -1,0 +1,48 @@
+<header class="page-head">
+  <h1>How RWEP works</h1>
+  <p>Read-Wire-Execute-Print is a cycle: every message goes through the same four stages. Here is one question, from the words you type to the reply.</p>
+</header>
+<div class="wide">
+  <p class="walkthrough-question"><span>The question</span>{{walkthrough-question}}</p>
+  <ol class="walkthrough">
+    <li class="tone-read" id="read">
+      <div class="stage-copy"><h2>Read</h2>
+      <p>RWEP goes through the message word by word and gives each word a role. Some words name a goal, some name a thing, and some don't matter for this question.</p>
+      <p>No sentence is generated yet. Reading only decides what was said.</p></div>
+      <div class="stage-result">{{stage read}}</div>
+    </li>
+    <li class="tone-wire" id="wire">
+      <div class="stage-copy"><h2>Wire</h2>
+      <p>The meanings are connected into a graph of steps. Each step names an operation and the steps it depends on.</p>
+      <p>This is the program that answers your question. If the pieces don't fit together, nothing runs and RWEP says it can't read the question.</p></div>
+      <div class="stage-result">{{stage wire}}</div>
+    </li>
+    <li class="tone-execute" id="execute">
+      <div class="stage-copy"><h2>Execute</h2>
+      <p>The steps run in order against the world, which holds facts such as prices and budgets. Arithmetic uses exact numbers.</p>
+      <p>In the abstract model, a missing fact becomes <em>unknown</em>, and so does every step that needs it. It doesn't quietly turn into zero.</p></div>
+      <div class="stage-result">{{stage execute}}</div>
+    </li>
+    <li class="tone-print" id="print">
+      <div class="stage-copy"><h2>Print</h2>
+      <p>The last result is put into words. The sentence is written from values that have already been worked out, so the wording can't change the answer.</p></div>
+      <div class="stage-result">{{stage print}}</div>
+    </li>
+  </ol>
+</div>
+<section class="band">
+  <div class="wide prose">
+    <h2>What if you change something?</h2>
+    <p>Facts live outside the code that reasons about them. Change the price of the pizza and the next reply uses the new price. Nothing is retrained.</p>
+    <p>A question such as "If I add 5, can I afford both?" adds its own step to the graph. The budget in the world stays at 20, so asking never changes your data.</p>
+    <h2>The whole cycle in code</h2>
+    <p>In the abstract model, the four stages are four function calls:</p>
+    <pre class="listing">{{listing answer}}</pre>
+    <p><a href="/site/paper/">The paper</a> shows how each function is written.</p>
+  </div>
+</section>
+<section class="wide" aria-labelledby="official-links">
+  <h2 id="official-links">Official documentation and further reading</h2>
+  {{official-links how-it-works}}
+  <p class="note"><a href="/site/resources/">See all language model resources</a>.</p>
+</section>
