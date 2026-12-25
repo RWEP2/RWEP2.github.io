@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 import statistics
+from datetime import date
 from pathlib import Path
 
 from code_listings import load_definitions, render_listing
@@ -47,6 +48,7 @@ HEADING_PATTERN = re.compile(r"<h1\b")
 
 def build_site(check_files=True):
     site = load_site()
+    refuse_incomplete_dates(site["pages"])
     reset_output()
     rendered_pages = [write_page(page, site) for page in site["pages"]]
     refuse_poor_search_metadata(site["pages"])
@@ -205,7 +207,6 @@ def describe_page(page, site):
         "name": page["title"],
         "description": page["description"],
         "inLanguage": "en",
-        "dateModified": page["updated"],
         "isPartOf": {"@id": f"{SITE_URL}/#website"},
     }
     if page["kind"] in ("TechArticle", "ScholarlyArticle"):
@@ -263,6 +264,22 @@ def describe_breadcrumbs(page):
 
 def mark_current_link(markup, url_path):
     return markup.replace(f'<a data-nav href="{url_path}"', f'<a data-nav aria-current="page" href="{url_path}"')
+
+
+def refuse_incomplete_dates(pages):
+    stop_on("dates must be written as YYYY-MM-DD", [
+        f"{page['path']} {field} is {page[field]}"
+        for page in pages
+        for field in ("published", "updated")
+        if field in page and not is_complete_date(page[field])
+    ])
+
+
+def is_complete_date(value):
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
 
 
 def refuse_poor_search_metadata(pages):

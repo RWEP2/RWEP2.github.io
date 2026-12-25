@@ -1,50 +1,50 @@
 [
   {
-    "source": "home.html", "path": "/", "body_class": "page-home", "updated": "2026-12",
+    "source": "home.html", "path": "/", "body_class": "page-home", "updated": "2026-12-23",
     "title": "RWEP: A Language Model Written as Code, Not Weights",
     "description": "RWEP (Read-Wire-Execute-Print) turns a question into a small program, runs it exactly and prints the reply. Fast answers on a CPU, with steps you can read."
   },
   {
     "source": "how-it-works.html", "path": "/site/how-it-works/", "body_class": "page-guide", "breadcrumb": "How it works",
-    "kind": "TechArticle", "published": "2026-12", "updated": "2026-12",
+    "kind": "TechArticle", "published": "2026-12-23", "updated": "2026-12-23",
     "headline": "How RWEP works: Read, Wire, Execute, Print",
     "title": "How RWEP Works: Read, Wire, Execute, Print",
     "description": "Follow one question through the RWEP cycle. See how words become meanings, meanings become a graph of steps, and steps become an exact, explainable reply."
   },
   {
     "source": "rwep-vs-llm.html", "path": "/site/rwep-vs-llm/", "body_class": "page-guide", "breadcrumb": "RWEP vs LLMs",
-    "kind": "TechArticle", "published": "2026-12", "updated": "2026-12",
+    "kind": "TechArticle", "published": "2026-12-23", "updated": "2026-12-23",
     "headline": "RWEP vs large language models: code or weights?",
     "title": "RWEP vs Large Language Models: Code or Weights?",
     "description": "Compare RWEP with a neural large language model on speed, hardware, arithmetic, explanations and range, and see when each one is the right choice."
   },
   {
     "source": "paper.html", "path": "/site/paper/", "body_class": "page-paper", "breadcrumb": "Paper",
-    "kind": "ScholarlyArticle", "published": "2026-12", "updated": "2026-12",
+    "kind": "ScholarlyArticle", "published": "2026-12-23", "updated": "2026-12-23",
     "headline": "RWEP: A Language Model Written as Code",
     "title": "RWEP Paper: Read-Wire-Execute-Print Language Model",
     "description": "The RWEP paper: an abstract, runnable model of a language system that answers by building and executing a small program. Read it online or as a PDF."
   },
   {
     "source": "faq.html", "path": "/site/faq/", "body_class": "page-guide", "breadcrumb": "FAQ",
-    "kind": "FAQPage", "updated": "2026-12",
+    "kind": "FAQPage", "updated": "2026-12-23",
     "title": "RWEP FAQ: Speed, GPUs, Accuracy and Licence",
     "description": "Short answers about RWEP: what it stands for, whether it is an LLM, how fast it replies, whether it needs a GPU, what it can't do, and how it is licensed."
   },
   {
     "source": "resources.html", "path": "/site/resources/", "body_class": "page-guide", "breadcrumb": "Resources",
-    "kind": "CollectionPage", "updated": "2026-12",
+    "kind": "CollectionPage", "updated": "2026-12-23",
     "title": "LLM Documentation and Resources: Official Links | RWEP",
     "description": "Official large language model documentation from OpenAI, Anthropic, Google, Meta, Mistral and more, plus free courses, key papers and symbolic AI guides."
   },
   {
     "source": "about.html", "path": "/site/about/", "body_class": "page-guide", "breadcrumb": "About",
-    "kind": "ProfilePage", "updated": "2026-12",
+    "kind": "ProfilePage", "updated": "2026-12-23",
     "title": "About RWEP and Its Author, Abhishek Sengar",
     "description": "Why RWEP exists, what this site offers, and who makes it: Abhishek Sengar, who builds Android apps, WebGPU experiences and backend systems."
   },
   {
-    "source": "not-found.html", "path": "/404.html", "body_class": "page-lost", "indexed": false, "updated": "2026-12",
+    "source": "not-found.html", "path": "/404.html", "body_class": "page-lost", "indexed": false, "updated": "2026-12-23",
     "title": "Page not found | RWEP", "description": "This page does not exist."
   }
 ]
